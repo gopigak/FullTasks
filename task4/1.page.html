@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Validation</title>
+    <link href="https://unpkg.com/tailwindcss@^2/dist/tailwind.min.css" rel="stylesheet"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body class="bg-gray-100">
+    <div class="Container flex flex-row justify-end w-full bg-white mr-20 py-3 ">
+        <button onclick="logIn()" class="bg-blue-600 text-white h-10 mr-20 w-24 rounded"><a href="2.let.html">Login Here</a></button>
+      </div>
+
+    <section class="relative pt-6 px-4 lg:px-6 md:pb-1 overflow-hidden bg-gray-100">
+        <div class="relative max-w-7xl pt-12 sm:pt-28 mx-auto">
+            <div class="max-w-lg md:max-w-xl -mt-28 px-6 lg:px-16 mx-auto bg-gray-100 rounded-lg">
+                <h4 class="font-heading text-2xl text-gray-900 font-semibold mb-4">Let's create your account in 10 mins!</h4>
+                <form id="registrationForm" class="space-y-6">
+                    <div>
+                        <label class="block mb-1.5 text-sm text-gray-900 font-semibold" for="name">NAME AS PER PAN</label>
+                        <input id="name" class="w-full py-3 px-4 text-sm text-gray-900 placeholder-gray-400 border border-gray-200 rounded-lg focus:outline-purple focus:border-purple-500" type="text">
+                        <p class="text-red-500 text-sm hidden" id="nameError">Name is required.</p>
+                    </div>
+                    <div>
+                        <label class="block mb-1.5 text-sm text-gray-900 font-semibold" for="mobile">MOBILE NO</label>
+                        <input id="mobile" class="w-full py-3 px-4 text-sm text-gray-900 placeholder-gray-400 border border-gray-200 rounded-lg focus:outline-purple focus:border-purple-500" type="tel" pattern="^\d{10}$">
+                        <p class="text-red-500 text-sm hidden" id="mobileError">Enter a valid 10-digit mobile number.</p>
+                    </div>
+                    <div>
+                        <label class="block mb-1.5 text-sm text-gray-900 font-semibold" for="email">EMAIL ID</label>
+                        <input id="email" class="w-full py-3 px-4 text-sm text-gray-900 placeholder-gray-400 border border-gray-200 rounded-lg focus:outline-purple focus:border-purple-500" type="email">
+                        <p class="text-red-500 text-sm hidden" id="emailError">Enter a valid email address.</p>
+                    </div>
+                    <div>
+                        <label class="block mb-1.5 text-sm text-gray-900 font-semibold" for="referral">REFERRAL CODE</label>
+                        <input id="referral" class="w-full py-3 px-4 text-sm text-gray-900 placeholder-gray-400 border border-gray-200 rounded-lg focus:outline-purple focus:border-purple-500" type="text">
+                        <p class="text-red-500 text-sm hidden" id="referralError">Referral code must be at least 5 alphanumeric characters.</p>
+                    </div>
+                    <button class="w-full py-3 px-5 text-white bg-blue-700 text-center text-sm font-semibold rounded-lg hover:bg-blue-800 transition duration-200" type="submit">GET OTP</button>
+                </form>
+            </div>
+        </div>
+        <div class="flex flex-row justify-end bg-gray-100 py-4 pr-14">
+            <p>Powered by: W3WEBDESIGNING</p>
+        </div>
+    </section>
+
+    <script>
+        document.getElementById('registrationForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            let isValid = true;
+
+            // Function to show or hide error messages
+            function showError(inputId, errorMessage) {
+                const errorElement = document.getElementById(inputId + 'Error');
+                errorElement.textContent = errorMessage;
+                errorElement.classList.remove('hidden');
+                isValid = false;
+            }
+
+            function hideError(inputId) {
+                const errorElement = document.getElementById(inputId + 'Error');
+                errorElement.classList.add('hidden');
+            }
+
+            // Name validation
+            const nameField = document.getElementById('name');
+            if (nameField.value.trim() === '') {
+                showError('name', "Name is required.");
+            } else {
+                hideError('name');
+            }
+
+            // Mobile number validation
+            const mobileField = document.getElementById('mobile');
+            const mobilePattern = /^\d{10}$/;
+            if (!mobilePattern.test(mobileField.value)) {
+                showError('mobile', "Enter a valid 10-digit mobile number.");
+            } else {
+                hideError('mobile');
+            }
+
+            // Email validation
+            const emailField = document.getElementById('email');
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailPattern.test(emailField.value)) {
+                showError('email', "Enter a valid email address.");
+            } else {
+                hideError('email');
+            }
+
+            // Referral code validation
+            const referralField = document.getElementById('referral');
+            const referralPattern = /^[a-zA-Z0-9]{5,}$/;
+            if (!referralPattern.test(referralField.value)) {
+                showError('referral', "Referral code must be at least 5 alphanumeric characters.");
+            } else {
+                hideError('referral');
+            }
+
+            // If form is valid, proceed
+            if (isValid) {
+                alert("Form is valid! Submitting...");
+                // You can add form submission logic here
+            }
+            
+        
+
+        });
+        function logIn(){
+
+
+          window.location.href="2.let.html";
+
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock Login</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <style>
+        /* Fullscreen overlay for the progressive reveal effect */
+        #progressive-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%; /* Initially covers the entire page */
+            height: 100%;
+            background-color: white; /* Same as the page background */
+            z-index: 50; /* Ensure it overlays all content */
+            transform-origin: left; /* Animation starts from the left */
+            animation: revealPage 1.5s ease forwards; /* Animation effect */
+        }
+
+        @keyframes revealPage {
+            0% { transform: scaleX(1); } /* Starts fully covering */
+            100% { transform: scaleX(0); } /* Ends with no coverage */
+        }
+    </style>
+</head>
+<body class="bg-white min-h-screen flex items-center justify-center ml-28">
+    <!-- Progressive Overlay Element -->
+    <div id="progressive-overlay"></div>
+
+    <div class="container text-purple-900 max-w-5xl flex inline-flex flex-wrap md:flex-nowrap items-center justify-center justify-between">
+        <!-- Left Section -->
+        <div class="w-full flex flex-col items-center">
+            <img src="clock.PNG" alt="Clock Icon" class="h-64 w-74 mb-4">
+            <div class="text-center">
+                <p class="text-purple-900 text-2xl font-bold">Start trading in one hour</p>
+                <p class="text-purple-500 mt-2 text-xs">
+                    Trade hassle-free in stocks, Futures & Options, and Currencies of NSE, BSE & MCX
+                </p>
+            </div>
+        </div>
+        <!-- Right Section -->
+        <div class="pt-20 w-full items-center ml-6">
+            <h3 class="text-purple-900 text-3xl font-bold text-left mb-4">Login</h3>
+            <div class="flex items-center space-x-2 mb-4 ml-12">
+                <button class="rounded-full h-10 w-10 bg-purple-200 text-purple-900">RV</button>
+                <p class="mt-2">RAMANATHAN VENKATACHALAM</p>  
+            </div>
+            <p class="ml-24 text-sm">Mobile +91 99944 88585 / cid R292288</p>
+
+            <div class="bg-white border border-purple-300 rounded-lg p-4 mt-4 h-14 w-96 relative">
+                <!-- Label -->
+                <label for="password" class="text-purple-500 text-sm absolute -top-3 bg-white px-1">Enter Password</label>
+                
+                <!-- Input Field -->
+                <div class="flex items-center justify-between pb-2">
+                    <!-- Left Icon -->
+                    <div class="text-purple-500">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M9.5 2A3.5 3.5 0 0 0 6 5.5V8H4.5A2.5 2.5 0 0 0 2 10.5v8A2.5 2.5 0 0 0 4.5 21h15a2.5 2.5 0 0 0 2.5-2.5v-8A2.5 2.5 0 0 0 19.5 8H18V5.5A3.5 3.5 0 0 0 14.5 2h-5Zm0 1.5h5A2 2 0 0 1 16.5 5.5V8h-9V5.5A2 2 0 0 1 9.5 3.5Zm-5 6H19.5a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1ZM12 17.5a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/>
+                        </svg>
+                    </div>
+                    <!-- Password Input -->
+                    <input type="password" id="Password" class="w-96 flex-1 pl-3 tracking-widest focus:ring-purple-500 outline-none text-purple-500 placeholder-gray-300 bg-transparent focus:ring-0" placeholder="Enter your Password">
+                    <!-- Eye Icon -->
+                    <button type="button" id="toggle-password" class="absolute inset-y-0 right-3 flex items-center text-purple-400 hover:text-purple-600">
+                        <svg id="eye-icon" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.477 0 8.268 2.943 9.542 7-.004.001-.007.003-.011.005-.124.348-.265.686-.422 1.014A9.953 9.953 0 0112 19c-4.477 0-8.268-2.943-9.542-7 .004-.001.007-.003.011-.005.124-.348.265-.686.422-1.014z"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        
+            <p class="text-right mt-2 mr-32">Forgot Password?</p>
+
+            <button class="h-10 w-96 text-center text-purple-800 mt-4 bg-purple-200 rounded">
+                <a href="4.stock.html">PROCEED</a>
+            </button>
+
+            <p class="text-gray-400 text-end mt-12">Powered by W3</p>
+        </div>
+    </div>
+</body>
+</html>

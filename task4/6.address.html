@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Address Form</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body >
+    <div class="Container flex flex-row justify-end bg-white mr-20 py-3 ">
+        <button  onclick="logOut()" class="bg-red-600 text-white h-10 w-24 rounded">Logout</button>
+      </div> 
+   <div class="flex items-center justify-center min-h-screen bg-gray-100">
+  <div class="w-full max-w-lg p-8 bg-gray-100 rounded-lg ">
+    <h2 class="text-2xl font-semibold mb-6">Your Address Details</h2>
+    
+    <form id="addressForm" class="space-y-4">
+      <!-- Nationality -->
+      <div>
+        <label class="block font-medium text-gray-700">Nationality</label>
+        <select id="nationality" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring focus:ring-indigo-200">
+          <option value="INDIAN">INDIAN</option>
+          <option value="OTHER">OTHER</option>
+        </select>
+      </div>
+      
+      <!-- Address -->
+      <div>
+        <label class="block font-medium text-gray-700">Address</label>
+        <textarea id="address" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring focus:ring-indigo-200" rows="3"></textarea>
+        <span id="addressError" class="text-sm text-red-500 hidden">Address is required</span>
+      </div>
+      
+      <!-- City / District -->
+      <div>
+        <label class="block font-medium text-gray-700">City / District</label>
+        <input type="text" id="city" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring focus:ring-indigo-200">
+        <span id="cityError" class="text-sm text-red-500 hidden">City / District is required</span>
+      </div>
+      
+      <!-- State and Pincode -->
+      <div class="flex space-x-4">
+        <div class="flex-1">
+          <label class="block font-medium text-gray-700">State</label>
+          <input type="text" id="state" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring focus:ring-indigo-200">
+          <span id="stateError" class="text-sm text-red-500 hidden">State is required</span>
+        </div>
+        
+        <div class="flex-1">
+          <label class="block font-medium text-gray-700">Pincode</label>
+          <input type="text" id="pincode" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring focus:ring-indigo-200" maxlength="6">
+          <span id="pincodeError" class="text-sm text-red-500 hidden">Pincode is required and must be 6 digits</span>
+        </div>
+      </div>
+      
+      <!-- Communication Address Checkbox -->
+      <div class="flex items-center bg-white h-10">
+        <input type="checkbox" id="sameAddress" class="mr-2 ml-4">
+        <label for="sameAddress" class="text-gray-700 ">Communication same as permanent address</label>
+      </div>
+      
+      <!-- Submit Button -->
+      <button type="submit" class="w-full px-4 py-2 font-semibold text-white bg-blue-600 rounded-md hover:bg-blue-700">Next Step</button>
+    </form>
+
+    <center>
+        <button onclick="goBack()" class="mt-4 text-blue-500 text-center">Back to previous</button>
+  </div>
+</div>
+  <script>
+    document.getElementById('addressForm').addEventListener('submit', function(event) {
+      event.preventDefault();
+
+      // Error elements
+      const addressError = document.getElementById('addressError');
+      const cityError = document.getElementById('cityError');
+      const stateError = document.getElementById('stateError');
+      const pincodeError = document.getElementById('pincodeError');
+
+      // Input fields
+      const address = document.getElementById('address').value.trim();
+      const city = document.getElementById('city').value.trim();
+      const state = document.getElementById('state').value.trim();
+      const pincode = document.getElementById('pincode').value.trim();
+
+      // Reset error messages
+      addressError.classList.add('hidden');
+      cityError.classList.add('hidden');
+      stateError.classList.add('hidden');
+      pincodeError.classList.add('hidden');
+
+      // Validation logic
+      let isValid = true;
+
+      if (address === "") {
+        addressError.classList.remove('hidden');
+        isValid = false;
+      }
+
+      if (city === "") {
+        cityError.classList.remove('hidden');
+        isValid = false;
+      }
+
+      if (state === "") {
+        stateError.classList.remove('hidden');
+        isValid = false;
+      }
+
+      if (!/^\d{6}$/.test(pincode)) {
+        pincodeError.classList.remove('hidden');
+        isValid = false;
+      }
+
+      // Form submission or error display
+      
+      if (isValid) {
+  // Redirect to the next page (replace 'nextpage.html' with your desired page)
+  window.location.href = '7.others.html';
+}
+
+    });
+
+    // Real-time validation as user types
+    document.getElementById('pincode').addEventListener('input', function() {
+      const pincodeError = document.getElementById('pincodeError');
+      if (this.value.length > 0 && !/^\d{6}$/.test(this.value)) {
+        pincodeError.classList.remove('hidden');
+      } else {
+        pincodeError.classList.add('hidden');
+      }
+    });function goBack() {
+            window.location.href="5.personal.html"
+            // Logic for going back to the previous page
+        }
+
+        function logOut() {
+            window.location.href="1.page.html"
+            // Logic for going back to the previous page
+        }
+
+  </script>
+</body>
+</html>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verification Form with Camera Access</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Loading animation style */
+         .button-12:hover {
+    background-position: right center;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+         } .button-12 {
+    background-image: linear-gradient(to right, #16BFFD 0%, #CB3066 51%, #16BFFD 100%);
+    background-size: 200% auto;
+    box-shadow: 0px 6px 16px 0px #8d7bb187;
+}
+ .button-12:active {
+    -webkit-background-clip: unset;
+    background-clip: unset;
+    -webkit-text-fill-color: unset;
+}
+</style>
+</head>
+<body class="bg-gray-100">
+    <div class="Container w-full flex flex-row justify-end bg-white mr-90 py-3">
+        <button onclick="logOut()" class="bg-red-600 text-white h-10 w-24 mr-20 rounded">Logout</button>
+    </div>
+
+    <div class="bg-gray-100 flex items-center justify-center min-h-screen">
+        <div class="bg-gray-100 p-8 rounded-lg w-full max-w-md">
+            <h2 class="text-2xl font-semibold text-gray-800 mb-6">Verification</h2>
+
+            <form id="verificationForm" onsubmit="return handleSubmit(event)">
+                <!-- PAN Website Name -->
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-sm font-bold mb-2" for="panName">Name as PAN Website</label>
+                    <input id="panName" type="text" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline">
+                    <span id="panNameError" class="text-red-500 text-sm hidden">Please fill in the Name as per PAN Website.</span>
+                </div>
+
+                <!-- Bank Proof Name -->
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-sm font-bold mb-2" for="bankName">Name as Bank Proof</label>
+                    <input id="bankName" type="text" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline">
+                    <span id="bankNameError" class="text-red-500 text-sm hidden">Please fill in the Name as per Bank Proof.</span>
+                </div>
+
+                <!-- Tax Residency -->
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-sm font-bold mb-2">Tax Residency Other than India</label>
+                    <div class="flex items-center space-x-4">
+                        <label class="inline-flex items-center">
+                            <input type="radio" name="taxResidency" class="form-radio text-blue-600" value="no">
+                            <span class="ml-2">No</span>
+                        </label>
+                        <label class="inline-flex items-center">
+                            <input type="radio" name="taxResidency" class="form-radio text-blue-600" value="yes">
+                            <span class="ml-2">Yes</span>
+                        </label>
+                    </div>
+                    <span id="taxResidencyError" class="text-red-500 text-sm hidden">Please select your Tax Residency status.</span>
+                </div>
+
+                <!-- Checkbox -->
+                <div class="mb-4">
+                    <label class="inline-flex items-center">
+                        <input type="checkbox" id="termsCheckbox" class="form-checkbox text-blue-600">
+                        <span class="ml-2 text-gray-700 text-sm">I have read and agreed to the Additional & Documents:</span>
+                    </label>
+                    <button type="button" class="text-white bg-blue-800 w-32 h-10 rounded"><a href="doc.html">Documents</a></button>
+                    <span id="termsError" class="text-red-500 text-sm hidden">Please agree to the terms and conditions.</span>
+                </div>
+
+                <!-- Camera Access -->
+                <div class="mb-4">
+                    <div id="camera-container" class="w-32 container inline-flex justify-around flex items-center mb-4">
+                        <video id="video" class="hidden w-full h-full object-cover"></video>
+                        <img id="camera-icon" class="h-48 w-48" src="cer.PNG" alt="Camera Icon">
+                    </div>
+                    <div class="ml-36 -mt-20">
+                        <span class="text-gray-700">Do you want to take a photo one more time?</span>
+                        <button type="button" onclick="accessCamera()" class="bg-blue-500 text-white py-1 px-4 rounded">Yes</button>
+                    </div>
+                </div>
+
+                <!-- Submit Button with Loading Animation -->
+                <div class="text-center">
+                    <button type="submit" id="submitButton" class="button button-12 px-4 py-2 font-semibold text-white w-96 bg-blue-600 rounded-md hover:bg-blue-700">Next Step</button>
+                </div>
+            </form>
+
+            <br>
+            <center>
+                <a href="11.pic.html" class="text-blue-600">Back to Previous</a>
+            </center>
+        </div>
+    </div>
+
+    <script>
+        function validateForm() {
+            document.getElementById("panNameError").classList.add("hidden");
+            document.getElementById("bankNameError").classList.add("hidden");
+            document.getElementById("taxResidencyError").classList.add("hidden");
+            document.getElementById("termsError").classList.add("hidden");
+
+            let isValid = true;
+
+            const panName = document.getElementById("panName").value.trim();
+            const bankName = document.getElementById("bankName").value.trim();
+            const taxResidency = document.querySelector('input[name="taxResidency"]:checked');
+            const termsCheckbox = document.getElementById("termsCheckbox").checked;
+
+            if (!panName) {
+                document.getElementById("panNameError").classList.remove("hidden");
+                isValid = false;
+            }
+
+            if (!bankName) {
+                document.getElementById("bankNameError").classList.remove("hidden");
+                isValid = false;
+            }
+
+            if (!taxResidency) {
+                document.getElementById("taxResidencyError").classList.remove("hidden");
+                isValid = false;
+            }
+
+            if (!termsCheckbox) {
+                document.getElementById("termsError").classList.remove("hidden");
+                isValid = false;
+            }
+
+            return isValid;
+        }
+
+        function handleSubmit(event) {
+            event.preventDefault();
+
+            if (validateForm()) {
+                const submitButton = document.getElementById("submitButton");
+                submitButton.classList.add("loading-bar");
+                submitButton.disabled = true;
+                submitButton.textContent = "Processing...";
+
+                setTimeout(() => {
+                    submitButton.classList.remove("loading-bar");
+                    submitButton.disabled = false;
+                    submitButton.textContent = "Next Step";
+                    alert("Form submitted successfully!");
+                }, 3000); // Simulating a delay (3 seconds)
+            }
+        }
+
+        function accessCamera() {
+            const video = document.getElementById("video");
+            const cameraIcon = document.getElementById("camera-icon");
+
+            navigator.mediaDevices.getUserMedia({ video: true })
+                .then(stream => {
+                    cameraIcon.style.display = "none";
+                    video.style.display = "block";
+                    video.srcObject = stream;
+                    video.play();
+                })
+                .catch(error => {
+                    alert("Unable to access camera: " + error.message);
+                });
+        }
+
+        function logOut() {
+            window.location.href = "1.page.html";
+        }
+    </script>
+</body>
+</html>

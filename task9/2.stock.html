@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock Login</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <style>
+        .progress-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            overflow: hidden; /* Ensure the progress bar stays within the button */
+        }
+        .progress-bar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 0; /* Start with 0 width */
+            background-color: rgba(255, 255, 255, 0.4); /* Semi-transparent white */
+            transition: width 1.5s ease-in-out; /* Smooth expansion */
+        }
+    </style>
+</head>
+<body class="bg-white min-h-screen flex items-center justify-center">
+    <div class="container max-w-5xl flex flex-wrap md:flex-nowrap items-center justify-center space-y-16 md:space-y-0 mx-auto">
+        <!-- Left Section -->
+        <div class="md:w-1/2 w-full flex flex-col items-center text-center">
+            <img src="clock.PNG" alt="Clock Icon" class="h-64 w-74 mb-4">
+            <div class="text-center">
+                <p class="text-purple-900 text-2xl mt-6 font-bold">Start trading in one hour</p>
+                <p class="text-purple-500 mt-2 text-xs">
+                    Trade hassle-free in stocks, Futures & Options, and Currencies of NSE, BSE & MCX
+                </p>
+            </div>
+        </div>
+        <!-- Right Section -->
+        <div class="md:w-1/2 w-full bg-white pt-16 md:pt-32 ml-6">
+            <h3 class="text-purple-900 text-3xl font-bold text-left mb-4">Login</h3>
+            <div class="flex items-center space-x-2 mb-4">
+                <input type="radio" name="login" class="h-5 w-5 text-purple-600">
+                <label class="text-purple-900">Login with Mobile Number / Customer ID</label>
+                <span class="text-purple-500 ml-auto">Login as Guest</span>
+            </div>
+            <label for="userInput" class="block text-purple-900 font-medium">Mobile Number / Customer ID</label>
+            <input id="userInput" type="text" class="mt-2 mb-4 border border-purple-500 w-full h-12 px-4 focus:ring-2 focus:ring-purple-500 focus:outline-none rounded" placeholder="Enter your details">
+            <p id="errorMessage" class="text-red-600 text-sm hidden text-left">Please enter your Mobile Number or Customer ID.</p>
+            <button id="proceedBtn" class="w-full h-12  bg-purple-500  text-white rounded hover:bg-purple-700 mt-4 relative overflow-hidden">
+                <div class="progress-container">
+                    <span class="progress-bar" id="progressBar"></span>
+                    <span class="relative block text-center pt-3">PROCEED</span>
+                </div>
+            </button>
+            <p class="text-purple-500 mt-6 text-center">
+                Don't have an account? 
+                <span class="text-purple-900 font-semibold">FREE Signup Now</span>
+            </p>
+            <p class="text-gray-400 text-right  mt-12">Powered by W3</p>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('proceedBtn').addEventListener('click', function(event) {
+            const userInput = document.getElementById('userInput').value.trim();
+            const errorMessage = document.getElementById('errorMessage');
+            const progressBar = document.getElementById('progressBar');
+            
+            if (!userInput) {
+                errorMessage.classList.remove('hidden'); // Show error message
+                event.preventDefault(); // Prevent navigation
+            } else {
+                errorMessage.classList.add('hidden'); // Hide error message if input is valid
+                progressBar.style.width = '100%'; // Start the progress animation
+                setTimeout(() => {
+                    window.location.href = '3.stock.html'; // Navigate to the next page after animation
+                }, 1500); // Wait for animation to complete
+            }
+        });
+    </script>
+</body>
+</html>

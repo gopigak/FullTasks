@@ -1,0 +1,1444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock Watchlist</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css" integrity="sha512-5Hs3dF2AEPkpNAR7UiOHba+lRSJNeM2ECkwxUIxC1Q/FLycGTbNapWXB4tP889k5T5Ju8fs4b1P5z/iB4nMfSQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+   
+    <style>
+      
+/* General styles */
+body {
+    font-family: Arial, sans-serif;
+}
+
+/* popups styling */
+.popups {
+    display: none;
+    position: absolute;
+    z-index: 10;
+    background-color: white;
+     border: 1px solid blue;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+    padding: 10px;
+    width: 300px;
+    color: blue;
+}
+
+.popups-orders {
+    display: none;
+    position: fixed;
+    z-index: 20;
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 20px;
+    width: 500px;
+    color: blue;
+}
+.popups-orders .headerss {
+   
+    color: white;
+    padding: 10px;
+    font-size: 18px;
+    font-weight: bold;
+    text-align: left;
+    border-radius: 8px 8px 0 0;
+}
+
+.popups-orders .row {
+    display: flex;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    color: blue;
+}
+
+.popups-orders .row select, .popups-orders .row input {
+    padding: 8px;
+    border-radius: 5px;
+     border: 1px solid blue;
+    color: blue;
+    width: 100%;
+}
+
+.popups-orders .submit-button {
+   
+    border: none;
+    padding: 10px;
+    color: white;
+    font-weight: bold;
+    border-radius: 5px;
+    cursor: pointer;
+}
+.icons {
+    display: flex;
+    justify-content: space-around;
+}
+
+ /* Background blur effect */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(5px);
+    z-index: 5;
+    display: none;
+}
+ .center-popups {
+    display: none;
+    
+    z-index: 1000;
+    background-color: white;
+     border: 1px solid blue;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+    padding: 20px;
+    width: 400px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.popup-order {
+display: none;
+position: fixed;
+z-index: 20;
+background-color: white;
+border: 1px purple;
+border-radius: 8px;
+color: purple;
+padding: 20px;
+width: 400px;
+top: 50%;
+left: 50%;
+transform: translate(-50%, -50%);
+box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.popup-order .header {
+color: white;
+padding: 10px;
+font-size: 18px;
+font-weight: bold;
+text-align: left;
+border-radius: 8px 8px 0 0;
+}
+
+.popup-order .row {
+display: flex;
+margin-top: 10px;
+margin-bottom: 10px;
+color: blue;
+}
+
+.popup-order .row select, .popup-order .row input {
+padding: 8px;
+border-radius: 5px;
+ border: 1px solid blue;
+color: blue;
+width: 100%;
+}
+
+.popup-order .submit-button {
+border: none;
+padding: 10px;
+color: white;
+font-weight: bold;
+border-radius: 5px;
+cursor: pointer;
+}
+
+.overl {
+position: fixed;
+top: 0;
+left: 0;
+right: 0;
+bottom: 0;
+background: rgba(0, 0, 0, 0.4);
+backdrop-filter: blur(5px);
+z-index: 5;
+display: none;
+}
+
+.dropdown {
+color: blue;
+font-weight: normal;
+padding: 5px;
+border-radius: 4px;
+cursor: pointer;
+}
+
+.dropdown:focus {
+outline: none;
+}
+  
+.popup {
+  display: none; /* Hidden by default */
+   position: absolute;
+   z-index: 10;
+   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+   border-radius: 8px;
+   padding: 10px;
+   width: 300px;
+  }
+
+  .popup-order {
+      display: none;
+      position: fixed;
+      z-index: 20;
+      border-radius: 8px;
+      padding: 20px;
+      width: 500px;
+  }
+
+  .popup-order .header {
+      padding: 10px;
+      font-size: 18px;
+      font-weight: bold;
+      text-align: left;
+      border-radius: 8px 8px 0 0;
+  }
+
+  .popup-order .row {
+      display: flex;
+      margin-top: 10px;
+      margin-bottom: 10px;
+  }
+
+  .popup-order .row select, .popup-order .row input {
+      padding: 8px;
+      border-radius: 5px;
+       border: 1px solid blue;
+      color: blue;
+      width: 100%;
+  }
+
+  .popup-order .submit-button {
+      border: blue;
+      color:white;
+      padding: 10px;
+      font-weight: bold;
+      border-radius: 5px;
+      cursor: pointer;
+      
+  }
+
+  .icons {
+      display: flex;
+      justify-content: space-around;
+  }
+
+  .icons i {
+      cursor: pointer;
+  }
+
+  /* Background blur effect */
+  .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(5px);
+      z-index: 5;
+      display: none;
+  }
+  table {
+      width: 100%;
+      border-collapse: collapse;
+       }
+  th, td {
+      padding: 10px;
+      text-align: left;
+  }
+  th {
+      cursor: pointer;
+  }
+  th.asc::after {
+      content: " <I CLASS="FA-SOLID FA-SORT TEXT-XS">";
+  }
+  th.desc::after {
+      content: " <I CLASS="FA-SOLID FA-SORT TEXT-XS">";
+  } 
+
+  
+
+  .popup {
+      display: none;
+      position: fixed;
+      background-color: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 100;
+  }
+
+  .popup-header {
+      font-size: 18px;
+      font-weight: bold;
+      margin-bottom: 10px;
+  }
+
+  .popup-actions button {
+      margin: 5px;
+      padding: 10px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+     
+  }
+
+  
+ /* Initial button styles */
+ .submit-button {
+      position: relative;
+      display: inline-block;
+      padding: 12px 24px;
+      font-size: 16px;
+      color: white;
+      font-weight: bold;
+      text-align: center;
+      overflow: hidden;
+      cursor: pointer;
+      border: none;
+      border-radius: 5px;
+      /* Button color */
+    }
+
+    /* Animated background */
+    .submit-button::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 100%;
+      background-color: gray; /* Light green color */
+      transition: width 2s ease; /* Smooth transition */
+      z-index: 1;
+    }
+
+    /* Button text stays above the animation */
+    .submit-button span {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Class to trigger animation */
+    .progressing::before {
+      width: 100%; /* Fully covers the button */
+    }
+    /* Smooth color transition for buttons in popups */
+.submit-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 100%;
+    transition: width 2s ease;
+    z-index: 1;
+}
+
+.submit-button.progressing::before {
+    width: 100%;
+}
+
+
+
+    </style>
+    
+    
+</head>
+
+
+<body class="bg-white w-98">
+
+    <!-- Container -->
+    <div class="p-5 bg-white rounded-lg">
+     
+      <!-- Header Section -->
+      <div class="flex justify-between items-center mb-5">
+        <div class="text-purple-600 flex space-x-20">
+            <div>
+                <p class="text-lg font-normal">SENSEX</p>
+                <p class="text-lg font-semibold">77,578.38 &nbsp;<span class="text-green-300">+239.7 (0.31%)</span></p>
+            </div>
+            <div>
+                <p class="text-lg font-normal">NIFTY</p>
+                <p class="text-lg font-semibold">23,518.50 &nbsp;<span class="text-green-300">+64.70 (0.28%)</span></p>
+            </div>
+        </div>
+        <div class="text-gray-700 flex space-x-6 text-purple-500 items-center ml-10">
+            <button class="hover:text-purple-600 font-normal">Markets</button>
+            <button class="hover:text-purple-600 font-normal">Watchlist</button>
+            <button class="hover:text-purple-600 font-normal">Portfolio</button>
+            <button class="hover:text-purple-600 font-normal">Orders</button>
+            <button class="hover:text-purple-600 font-normal">Groups</button>
+            <i class="fa-regular fa-bell hover:text-purple-600 cursor-pointer"></i>
+            <button class="rounded-full h-10 w-10 bg-purple-200 hover:text-purple-400 font-semibold">RV</button>
+        </div>
+    </div>
+<!-- Search Field -->
+<div class="mb-5 relative">
+<input type="text"  id="myInput" onkeyup="myFunction()"   placeholder="Search and add stocks, options & futures" class="w-full pl-12 p-3 border border-purple-600 rounded-lg focus:outline-none focus:border-purple-600">
+<div class="absolute left-4 top-3 text-purple-600  ">
+    <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17.5 10.5A7 7 0 1110.5 3a7 7 0 017 7z"></path>
+    </svg>
+</div>
+</div>
+
+<!-- Table Section -->
+        <div class="overflow-x-auto max-h-96 overflow-y-auto ">
+            <table id="sortableTable" class="bg-white border-2    space-y-16 h-full"  >
+                <thead  id="myTable"   >
+                    <tr class="bg-purple-100 text-left text-xs font-bold">
+                        <th class="py-2 px-4 text-purple-800  w-56 ">Scrip Name&nbsp;    </th>
+                        <th class="py-2 px-4 text-purple-800 text-right  w-20">LTP&nbsp;  </th>
+                        <th class="py-2 px-4 text-purple-800 text-right  w-20">Chg&nbsp; </th>
+                        <th class="py-2 px-4 text-purple-800 text-right  w-32 ">%Chg&nbsp;  </th>
+                        <th class="py-2 px-4 text-purple-800 text-right ">Bid&nbsp;  </th>
+                        <th class="py-2 px-4 text-purple-800 text-right ">Ask&nbsp;  </th>
+                        <th class="py-2 px-4 text-purple-800 w-28 text-right  ">Volume&nbsp;  </th>
+                        <th class="py-2 px-4 text-purple-800 w-20 text-right  ">OI&nbsp; </th>
+                        <th class="py-2 px-4 text-purple-800 w-24 text-right ">Open&nbsp;  </th>
+                        <th class="py-2 px-4 text-purple-800  w-48 text-right ">Previous Close&nbsp;       </th>
+                        <th class="py-2 px-4 text-purple-800 text-right ">High&nbsp; </th>
+                        <th class="py-2 px-4 text-purple-800 text-right ">Low&nbsp;  </th>
+                        <th class="py-2 px-4 text-purple-800 text-right ">UCL&nbsp; </th>
+                    </tr>
+                </thead>
+                <tbody class="text-purple-600  ">
+                    <tr class="hover:bg-purple-200 border-b">
+                        <td class="py-2 px-4 text-left text-purple-600" id="scrip-name"  onmouseover="showFristpopups(event)"   >DHYAANITR &nbsp;<span class="text-purple-400 text-xs">BSE</span></td>
+                        <td class="py-2 px-4 text-right">11.67</td>
+                        <td class="py-2 px-4 text-right text-green-400">+0.04</td>
+                        <td class="py-2 px-4 text-right text-green-400">+0.34%</td>
+                        <td class="py-2 px-4 text-right">0.00</td>
+                        <td class="py-2 px-4 text-right">0.00</td>
+                        <td class="py-2 px-4 text-right">3.86 </td>
+                        <td class="py-2 px-4 text-right">-</td>
+                        <td class="py-2 px-4 text-right">11.05</td>
+                        <td class="py-2 px-4 text-right">11.63</td>
+                        <td class="py-2 px-4 text-right">11.95</td>
+                        <td class="py-2 px-4 text-right">11.05</td>
+                        <td class="py-2 px-4 text-right">12.25</td>
+                    </tr>
+                <!-- Row 2 -->  
+
+                <tr class="hover:bg-purple-200  border-b  ">
+                    <td class="py-2 px-4  text-left text-purple-600"     onmouseover="showFristpopups(event)"    >GREENPLY&nbsp;<span class="text-purple-400 text-xs">NSE</span>&nbsp;&nbsp;<small><button class="bg-purple-200 rounded h-6 w-8">20</button></small></td>
+                    <td class="py-2 px-4  text-right">325.20</td>
+                    <td class="py-2 px-4  text-right text-green-400">+9.55</td>
+                    <td class="py-2 px-4  text-right text-green-400">+3.03%</td>
+                    <td class="py-2 px-4  text-right">325.20</td>
+                    <td class="py-2 px-4  text-right">0.00</td>
+                    <td class="py-2 px-4  text-right">1.36 </td>
+                    <td class="py-2 px-4  text-right">-</td>
+                    <td class="py-2 px-4  text-right">310.95</td>
+                    <td class="py-2 px-4  text-right">330.40</td>
+                    <td class="py-2 px-4  text-right">315.65</td>
+                    <td class="py-2 px-4  text-right">310.95</td>
+                    <td class="py-2 px-4  text-right">390.20</td>
+                    
+                </tr>
+
+                <tr class="hover:bg-purple-200  border-b   ">
+                    <td class="py-2 px-4  text-left text-purple-600 "      onmouseover="showFristpopups(event)"    >ALLCARGO &nbsp;<span class="text-purple-400 text-xs">NSE</span>&nbsp;&nbsp;<small><button class="bg-purple-200 rounded h-6 w-8">15</button></small></td>
+                    <td class="py-2 px-4  text-right">54.16</td>
+                    <td class="py-2 px-4  text-right text-green-400">+0.04</td>
+                    <td class="py-2 px-4  text-right text-green-400">+0.74%</td>
+                    <td class="py-2 px-4  text-right">0.00</td>
+                    <td class="py-2 px-4  text-right">54.16</td>
+                    <td class="py-2 px-4  text-right">13.43 </td>
+                    <td class="py-2 px-4  text-right">-</td>
+                    <td class="py-2 px-4  text-right">53.80</td>
+                    <td class="py-2 px-4  text-right">55.36</td>
+                    <td class="py-2 px-4  text-right">53.79</td>
+                    <td class="py-2 px-4  text-right">64.99</td>
+                    <td class="py-2 px-4  text-right">64.99</td>
+                </tr> 
+
+                     <!-- Row 4 -->
+        <tr class="hover:bg-purple-200  border-b   ">
+            <td class="py-2 px-4  text-left text-purple-600 "    onmouseover="showFristpopups(event)"  >ACLGATI &nbsp;<span class="text-purple-400 text-xs">NSE</span>&nbsp;&nbsp;<small><button class="bg-purple-200 rounded h-6 w-8">50</button> </small></td>
+            <td class="py-2 px-4  text-right">90.99</td>
+            <td class= "py-2 px-4  text-right  text-red-600 " >-0.37</td>
+            <td class=" py-2 px-4  text-right   text-red-600  ">-0.40%</td>
+            <td class="  py-2 px-4  text-right ">0.00</td>
+            <td class=" py-2 px-4  text-right  ">90.99</td>
+            <td class=" py-2 px-4  text-right  ">4.92 </td>
+            <td class="  py-2 px-4  text-right ">-</td>
+            <td class=" py-2 px-4  text-right ">91.80</td>
+            <td class="py-2 px-4  text-right  ">91.36</td>
+            <td class=" py-2 px-4  text-right  ">93.18</td>
+            <td class=" py-2 px-4  text-right ">90.74</td>
+            <td class=" py-2 px-4  text-right ">109.18</td>
+          </tr>
+          <!--Row 5-->
+          <tr class="hover:bg-purple-200   border-b  ">
+            <td class="py-2 px-4  text-left text-purple-600"      onmouseover="showFristpopups(event)"   >KALYANKJIL &nbsp;<span class="text-purple-400 text-xs">NSE</span> </td>
+            <td class="py-2 px-4  text-right  "> 701.35</td>
+            <td class="  py-2 px-4  text-right   text-green-400 ">+33.10</td>
+            <td class=" py-2 px-4  text-right  text-green-400  ">+4.95%</td>
+            <td class=" py-2 px-4  text-right ">0.00</td>
+            <td class="  py-2 px-4  text-right  ">701.35</td>
+            <td class="  py-2 px-4  text-right ">74.36 </td>
+            <td class=" py-2 px-4  text-right  ">-</td>
+            <td class="   py-2 px-4  text-right">674.00</td>
+            <td class="  py-2 px-4  text-right ">668.25</td>
+            <td class="  py-2 px-4  text-right ">707.00</td>
+            <td class=" py-2 px-4  text-right ">670.35</td>
+            <td class="py-2 px-4  text-right p-2">841.60</td>
+          </tr>
+          
+               <!-- Row 6 -->
+      <tr class="hover:bg-purple-200    border-b  ">
+        <td class="py-2 px-4  text-left text-purple-600"    onmouseover="showFristpopups(event)"      >ACLGATI &nbsp;<span class="text-purple-400 text-xs ">NSE</span>&nbsp;&nbsp;<small><button class="bg-purple-200 rounded  h-6 w-8">50</button> </small></td>
+        <td class="py-2 px-4  text-right">90.99</td>
+        <td class="py-2 px-4  text-right  text-red-600 ">-0.37</td>
+        <td class="py-2 px-4  text-right   text-red-600 ">-0.40%</td>
+        <td class="py-2 px-4  text-right">0.00</td>
+        <td class="py-2 px-4  text-right">90.99</td>
+        <td class="py-2 px-4  text-right">4.92 </td>
+        <td class="py-2 px-4  text-right">-</td>
+        <td class="py-2 px-4  text-right  ">91.80</td>
+        <td class=" py-2 px-4  text-right ">91.36</td>
+        <td class=" py-2 px-4  text-right  ">93.18</td>
+        <td class="  py-2 px-4  text-right">90.74</td>
+        <td class=" py-2 px-4  text-right ">109.18</td>
+      </tr>
+
+             <!--Row 7-->
+      <tr class="hover:bg-purple-200  border-b    ">
+        <td class="py-2 px-4  text-left text-purple-600"   onmouseover="showFristpopups(event)"  >KALYANKJIL &nbsp;<span class="text-purple-400 text-xs">NSE</span> </td>
+        <td class="  py-2 px-4  text-right">701.35</td>
+        <td class=" py-2 px-4  text-right   text-green-400  ">+33.10</td>
+        <td class=" py-2 px-4  text-right   text-green-400 ">+4.95%</td>
+        <td class=" py-2 px-4  text-right ">0.00</td>
+        <td class=" py-2 px-4  text-right ">701.35</td>
+        <td class=" py-2 px-4  text-right  ">74.36 </td>
+        <td class=" py-2 px-4  text-right ">-</td>
+        <td class=" py-2 px-4  text-right ">674.00</td>
+        <td class="py-2 px-4  text-right  ">668.25</td>
+        <td class=" py-2 px-4  text-right ">707.00</td>
+        <td class=" py-2 px-4  text-right ">670.35</td>
+        <td class=" py-2 px-4  text-right ">841.60</td>
+      </tr>
+      
+    
+      <!-- Row 8 -->
+      <tr class="hover:bg-purple-200  border-b  ">
+        <td class="py-2 px-4  text-left text-purple-600"   onmouseover="showFristpopups(event)"     >SENCO &nbsp;<span class="text-purple-400 text-xs">NSE</span> </td>
+        <td class=" py-2 px-4  text-right ">120.75</td>
+        <td class=" py-2 px-4  text-right  text-green-400  ">+16.45</td>
+        <td class=" py-2 px-4  text-right  text-green-400  ">+1.49%</td>
+        <td class=" py-2 px-4  text-right ">0.00</td>
+        <td class="  py-2 px-4  text-right  ">120.75</td>
+        <td class=" py-2 px-4  text-right ">2.83 </td>
+        <td class=" py-2 px-4  text-right ">-</td>
+        <td class="py-2 px-4  text-right p-2">121.10</td>
+        <td class="py-2 px-4  text-right p-2">104.30</td>
+        <td class="py-2 px-4  text-right p-2">1142.90</td>
+        <td class="py-2 px-4  text-right p-2">1105.00</td>
+        <td class="py-2 px-4  text-right p-2">1344.90</td>
+      </tr>
+
+      <!-- Row 9 -->
+      <tr class="hover:bg-purple-200  border-b  ">
+        <td class="py-2 px-4  text-left text-purple-600"   onmouseover="showFristpopups(event)"     >IDEA &nbsp;<span class="text-purple-400 text-xs">NSE</span>&nbsp;&nbsp;<small><button class="bg-purple-200 rounded h-6 w-8">200</button></small> </td>
+        <td class="py-2 px-4  text-right">7.10 </td>
+        <td class=" py-2 px-4  text-right  text-red-600  ">-0.15</td>
+        <td class=" py-2 px-4  text-right  text-red-600  ">-2.07</td>
+        <td class=" py-2 px-4  text-right ">0.00</td>
+        <td class="  py-2 px-4  text-right  ">7.10</td>
+        <td class=" py-2 px-4  text-right ">33.86 </td>
+        <td class=" py-2 px-4  text-right ">33.86 </td>
+        <td class="py-2 px-4  text-right p-2">7.25</td>
+        <td class="py-2 px-4  text-right p-2">7.25</td>
+        <td class="py-2 px-4  text-right p-2">7.39</td>
+        <td class="py-2 px-4  text-right p-2">7.07</td>
+        <td class="py-2 px-4  text-right p-2">7.81</td>
+ 
+      </tr>
+
+      <!-- Row 10 -->
+      <tr class="hover:bg-purple-200  border-b  ">
+        <td class="py-2 px-4  text-left text-purple-600"   onmouseover="showFristpopups(event)"     >NEOGEN &nbsp;<span class="text-purple-400 text-xs">NSE</span> </td>
+        <td class=" py-2 px-4  text-right ">929.95</td>
+        <td class=" py-2 px-4  text-right  text-green-400  ">+39.70</td>
+        <td class=" py-2 px-4  text-right  text-green-400  ">+2.10%</td>
+        <td class=" py-2 px-4  text-right ">0.00</td>
+        <td class="  py-2 px-4  text-right  ">929.95</td>
+        <td class=" py-2 px-4  text-right ">866</td>
+        <td class=" py-2 px-4  text-right ">-</td>
+        <td class="py-2 px-4  text-right p-2">914.95</td>
+        <td class="py-2 px-4  text-right p-2">890.25</td>
+        <td class="py-2 px-4  text-right p-2">999.00</td>
+        <td class="py-2 px-4  text-right p-2">876.35</td>
+        <td class="py-2 px-4  text-right p-2">122.90</td>
+      </tr>
+    </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="justify-self-end text-gray-400 font-semibold">Powered by W3</div>
+
+    <!-- popups for the first tooltip -->
+    <div id="popups" class="popups -mt-6">
+        <div class="icons">
+            <button class="font-bold text-green-400" onclick="showpopups('buy')">B</button>
+            <button class="font-bold text-red-400" onclick="showpopups('sell')">S</button>
+            <i class="fa-solid fa-tv text-gray-500 p-1" title="TV" onclick="showpopups('tv')"></i>
+            <i class="fa-solid fa-link text-gray-300 p-1" title="Link" onclick="showpopups('link')"></i>
+            <i class="fa-solid fa-flag text-gray-500 p-1" title="Flag" onclick="showpopups('flag')"></i>
+            <i class=" fa-solid fa-trash text-gray-500 p-1 delete-Btn" title="Delete" onclick="showpopups('delete')"></i>
+            <i class="fa-solid fa-ellipsis-vertical text-gray-500 p-1" title="Menu" onclick="showpopups('menu')"></i>
+        </div>
+    </div>
+<!-- Background Overlay -->
+    <div id="overlay" class="overlay"></div>
+<!-- Second popups for Order -->
+<div id="buy-popups" class="popups-orders text-purple-500 ">
+  <div class="headers h-10 pt-2 text-bold bg-green-500 text-white text-center">BO-ORDER FORM</div>
+  <button onclick="closepopups()" class="absolute top-2 right-6 mt-5 mr-4  text-white text-2xl font-bold ">&times;</button>
+  <div class="row space-x-3 text-purple-500">
+      <select>
+        <option>Select Client</option>
+        <option>Client 1</option>
+        <option>Client 1</option>
+        <option>Client 1</option>
+      </select>
+      <select>
+        <option>Select Exchange</option>
+        <option>Exchange 1</option>
+        <option>Exchange 1</option>
+        <option>Exchange 1</option>
+      </select>
+      <select>
+        <option>Select Market</option>
+        <option>Market 1</option>
+        <option>Market 1</option>
+        <option>Market 1</option>
+      </select>
+    </div>
+    <div class="row space-x-3">
+      <select>
+        <option>Select Symbol</option>
+        <option>Symbol 1</option>
+      </select>
+      <select>
+        <option>Select Type</option>
+        <option>Type 1</option>
+      </select>
+    </div>
+    <div class="row space-x-3">
+        <select>
+            <option>Norm</option>
+            <option>Norm 1</option>
+            <option>Norm 2</option>
+        </select>
+        <select>
+            <option>Buy</option>
+            <option>Sell</option>
+        </select>
+        <select>
+            <option>Order</option>
+            <option>Order 1</option>
+            <option>Order 2</option>
+        </select>
+    </div>
+   
+    
+    <div class="row space-x-3">
+      <input type="text" placeholder="Price" />
+      <input type="text" placeholder="Qty" />
+    </div>
+    <button id="submitButton" class="submit-button bg-green-500 w-full relative" onclick="validateOrderForm(event)">
+        <span id="buttonText">Submit</span>
+        <span id="loadingBar" class="absolute top-0 left-0 h-full w-0 bg-green-300 transition-all duration-2000"></span>
+    </button>
+
+</div>
+<!--sell popup-->
+<div id="sell-popups" class="popups-orders text-purple-500 ">
+  <div class="headers h-10 pt-2 text-bold  text-white text-center   bg-red-500">BO-ORDER FORM</div>
+  <button onclick="closepopups()" class="absolute top-2 right-6 mt-5 mr-4  text-white text-2xl font-bold ">&times;</button>
+  <div class="row space-x-3">
+      <select>
+        <option>Select Client</option>
+        <option>Client 1</option>
+        <option>Client 1</option>
+        <option>Client 1</option>
+      </select>
+      <select>
+        <option>Select Exchange</option>
+        <option>Exchange 1</option>
+        <option>Exchange 1</option>
+        <option>Exchange 1</option>
+      </select>
+      <select>
+        <option>Select Market</option>
+        <option>Market 1</option>
+        <option>Market 1</option>
+        <option>Market 1</option>
+      </select>
+    </div>
+    <div class="row space-x-3">
+      <select>
+        <option>Select Symbol</option>
+        <option>Symbol 1</option>
+      </select>
+      <select>
+        <option>Select Type</option>
+        <option>Type 1</option>
+      </select>
+    </div>
+    <div class="row space-x-3">
+        <select>
+            <option>Norm</option>
+            <option>Norm 1</option>
+            <option>Norm 2</option>
+        </select>
+        <select>
+            <option>Buy</option>
+            <option>Sell</option>
+        </select>
+        <select>
+            <option>Order</option>
+            <option>Order 1</option>
+            <option>Order 2</option>
+        </select>
+    </div>
+   
+    
+    <div class="row space-x-3">
+      <input type="text" placeholder="Price" />
+      <input type="text" placeholder="Qty" />
+    </div>
+    <button id="submitButton" class="submit-button bg-red-500 w-full relative" onclick="validateOrderForm(event)">
+        <span id="buttonText">Submit</span>
+        <span id="loadingBar" class="absolute top-0 left-0 h-full w-0 bg-red-300 transition-all duration-2000"></span>
+    </button>
+</div>
+<!--tv popup-->
+<div id="tv-popups" class="popups-orders text-purple-500 ">
+  <div class="headers h-10 pt-2 text-bold  text-white text-center   bg-pink-600">BO-ORDER FORM</div>
+  <button onclick="closepopups()" class="absolute top-2 right-6 mt-5 mr-4  text-white text-2xl font-bold ">&times;</button>
+  <div class="row space-x-3">
+      <select>
+        <option>Select Client</option>
+        <option>Client 1</option>
+        <option>Client 1</option>
+        <option>Client 1</option>
+      </select>
+      <select>
+        <option>Select Exchange</option>
+        <option>Exchange 1</option>
+        <option>Exchange 1</option>
+        <option>Exchange 1</option>
+      </select>
+      <select>
+        <option>Select Market</option>
+        <option>Market 1</option>
+        <option>Market 1</option>
+        <option>Market 1</option>
+      </select>
+    </div>
+    <div class="row space-x-3">
+      <select>
+        <option>Select Symbol</option>
+        <option>Symbol 1</option>
+      </select>
+      <select>
+        <option>Select Type</option>
+        <option>Type 1</option>
+      </select>
+    </div>
+    <div class="row space-x-3">
+        <select>
+            <option>Norm</option>
+            <option>Norm 1</option>
+            <option>Norm 2</option>
+        </select>
+        <select>
+            <option>Buy</option>
+            <option>Sell</option>
+        </select>
+        <select>
+            <option>Order</option>
+            <option>Order 1</option>
+            <option>Order 2</option>
+        </select>
+    </div>
+   
+    
+    <div class="row space-x-3">
+      <input type="text" placeholder="Price" />
+      <input type="text" placeholder="Qty" />
+    </div>
+    <button id="submitButton" class="submit-button bg-pink-600 w-full relative" onclick="validateOrderForm(event)">
+        <span id="buttonText">Submit</span>
+        <span id="loadingBar" class="absolute top-0 left-0 h-full w-0 bg-pink-300 transition-all duration-2000"></span>
+    </button>
+</div>
+
+
+
+  <!--Link popup-->
+  <div id="link-popups" class="popups-orders text-purple-500">
+    <div class="headers h-10 pt-2 text-bold  text-white text-center   bg-blue-600">BO-ORDER FORM</div>
+    <button onclick="closepopups()" class="absolute top-2 right-6 mt-5 mr-4  text-white text-2xl font-bold ">&times;</button>
+    <div class="row space-x-3">
+        <select>
+          <option>Select Client</option>
+          <option>Client 1</option>
+          <option>Client 1</option>
+          <option>Client 1</option>
+        </select>
+        <select>
+          <option>Select Exchange</option>
+          <option>Exchange 1</option>
+          <option>Exchange 1</option>
+          <option>Exchange 1</option>
+        </select>
+        <select>
+          <option>Select Market</option>
+          <option>Market 1</option>
+          <option>Market 1</option>
+          <option>Market 1</option>
+        </select>
+      </div>
+      <div class="row space-x-3">
+        <select>
+          <option>Select Symbol</option>
+          <option>Symbol 1</option>
+        </select>
+        <select>
+          <option>Select Type</option>
+          <option>Type 1</option>
+        </select>
+      </div>
+      <div class="row space-x-3">
+        <select>
+            <option>Norm</option>
+            <option>Norm 1</option>
+            <option>Norm 2</option>
+        </select>
+        <select>
+            <option>Buy</option>
+            <option>Sell</option>
+        </select>
+        <select>
+            <option>Order</option>
+            <option>Order 1</option>
+            <option>Order 2</option>
+        </select>
+    </div>
+   
+    
+    <div class="row space-x-3">
+      <input type="text" placeholder="Price" />
+      <input type="text" placeholder="Qty" />
+    </div>
+    <button id="submitButton" class="submit-button bg-blue-500 w-full relative" onclick="validateOrderForm(event)">
+        <span id="buttonText">Submit</span>
+        <span id="loadingBar" class="absolute top-0 left-0 h-full w-0 bg-blue-300 transition-all duration-2000"></span>
+    </button>
+  </div>
+
+  
+  <!--Flag popup-->
+  <div id="flag-popups" class="popups-orders text-purple-500">
+    <div class="headers h-10 pt-2 text-bold  text-white text-center   bg-yellow-600">BO-ORDER FORM</div>
+    <button onclick="closepopups()" class="absolute top-2 right-6 mt-5 mr-4  text-white text-2xl font-bold ">&times;</button>
+    <div class="row space-x-3">
+        <select>
+          <option>Select Client</option>
+          <option>Client 1</option>
+          <option>Client 1</option>
+          <option>Client 1</option>
+        </select>
+        <select>
+          <option>Select Exchange</option>
+          <option>Exchange 1</option>
+          <option>Exchange 1</option>
+          <option>Exchange 1</option>
+        </select>
+        <select>
+          <option>Select Market</option>
+          <option>Market 1</option>
+          <option>Market 1</option>
+          <option>Market 1</option>
+        </select>
+      </div>
+      <div class="row space-x-3">
+        <select>
+          <option>Select Symbol</option>
+          <option>Symbol 1</option>
+        </select>
+        <select>
+          <option>Select Type</option>
+          <option>Type 1</option>
+        </select>
+      </div>
+      <div class="row space-x-3">
+        <select>
+            <option>Norm</option>
+            <option>Norm 1</option>
+            <option>Norm 2</option>
+        </select>
+        <select>
+            <option>Buy</option>
+            <option>Sell</option>
+        </select>
+        <select>
+            <option>Order</option>
+            <option>Order 1</option>
+            <option>Order 2</option>
+        </select>
+    </div>
+   
+    
+    <div class="row space-x-3">
+      <input type="text" placeholder="Price" />
+      <input type="text" placeholder="Qty" />
+    </div>
+    <button id="submitButton" class="submit-button bg-yellow-600 w-full relative" onclick="validateOrderForm(event)">
+        <span id="buttonText">Submit</span>
+        <span id="loadingBar" class="absolute top-0 left-0 h-full w-0 bg-yellow-300 transition-all duration-2000"></span>
+    </button>
+  </div>
+
+<!-- Delete Confirmation Popup -->
+<div class="popups-orders w-3 text-purple-500 " id="delete-popups">
+  <button onclick="closepopups()" class="absolute top-2 right-6 mt-2   text-black text-2xl font-bold ">&times;</button>
+    <div class="headers "></div>
+    <div class="popups-actions mt-4">
+      
+        <button id="confirm-delete" onclick="deleterow(event)" class="bg-red-500 text-white h-10 w-14">Yes</button>
+        <button id="cancel-delete" onclick="closepopups()" class="bg-gray-300 h-10 w-14">No</button>
+    </div>
+</div>
+
+
+  <!--MENU popup --> 
+  <div id="menu-popups" class="popups-orders text-purple-500">
+    <div class="headers h-10 pt-2 text-bold  text-white text-center   bg-gray-600">BO-ORDER FORM</div>
+    <button onclick="closepopups()" class="absolute top-2 right-6 mt-5 mr-4  text-white text-2xl font-bold ">&times;</button>
+    <div class="row space-x-3">
+        <select>
+          <option>Select Client</option>
+          <option>Client 1</option>
+          <option>Client 1</option>
+          <option>Client 1</option>
+        </select>
+        <select>
+          <option>Select Exchange</option>
+          <option>Exchange 1</option>
+          <option>Exchange 1</option>
+          <option>Exchange 1</option>
+        </select>
+        <select>
+          <option>Select Market</option>
+          <option>Market 1</option>
+          <option>Market 1</option>
+          <option>Market 1</option>
+        </select>
+      </div>
+      <div class="row space-x-3">
+        <select>
+          <option>Select Symbol</option>
+          <option>Symbol 1</option>
+        </select>
+        <select>
+          <option>Select Type</option>
+          <option>Type 1</option>
+        </select>
+      </div>
+      <div class="row space-x-3">
+        <select>
+            <option>Norm</option>
+            <option>Norm 1</option>
+            <option>Norm 2</option>
+        </select>
+        <select>
+            <option>Buy</option>
+            <option>Sell</option>
+        </select>
+        <select>
+            <option>Order</option>
+            <option>Order 1</option>
+            <option>Order 2</option>
+        </select>
+    </div>
+   
+    
+    <div class="row space-x-3">
+      <input type="text" placeholder="Price" />
+      <input type="text" placeholder="Qty" />
+    </div>
+    <button id="submitButton" class="submit-button bg-gray-600 w-full relative" onclick="validateOrderForm(event)">
+        <span id="buttonText">Submit</span>
+        <span id="loadingBar" class="absolute top-0 left-0 h-full w-0 bg-gray-300 transition-all duration-2000"></span>
+    </button>
+    
+  </div>
+
+<!--f1 f2 -->
+
+<div id="sell-popup" class="popup-order">
+        
+    <div class="header bg-red-600">
+
+      <h3 class="text-center">SELL</h3>
+      <button onclick="closePopups()" class="absolute top-2 right-6 mt-5 mr-4 text-2xl font-bold ">&times;</button>
+
+    </div>
+     <div class=" mt-4 text-purple-500">
+        <select id="script-dropdown" class="dropdown w-full" style=" border: 1px solid blue;" onchange="updateDropdownTitle('buy')">
+            <option value="Script Name">Script Name</option>
+            <option value="DHYAANITR">DHYAANITR</option>
+            <option value="GREENPLY">GREENPLY</option>
+            <option value="ALLCARGO">ALLCARGO</option>
+            <option value="ACLGATI">ACLGATI</option>
+            <option value="KALYANKJIL">KALYANKJIL</option>
+            <option value="SENCO">SENCO</option>
+            <option value="IDEA">IDEA</option>
+            <option value="NEOGEN">NEOGEN</option>
+        </select>
+     
+    </div>
+    <div class="row space-x-3 text-purple-500">
+      <select>
+        <option>Select Client</option>
+        <option>Client 1</option>
+        <option>Client 2</option>
+        <option>Client 3</option>
+      </select>
+      <select>
+        <option>Select Exchange</option>
+        <option>Exchange 1</option>
+        <option>Exchange 2</option>
+        <option>Exchange 3</option>
+      </select>
+      <select>
+        <option>Select Market</option>
+        <option>Market 1</option>
+        <option>Market 2</option>
+        <option>Market 3</option>
+      </select>
+    </div>
+    <div class="row space-x-3 text-purple-500">
+      <select>
+        <option>Select Symbol</option>
+        <option>Symbol 1</option>
+      </select>
+      <select>
+        <option>Select Type</option>
+        <option>Type 1</option>
+      </select>
+    </div>
+    <div class="row space-x-3">
+        <select>
+            <option>Norm</option>
+            <option>Norm 1</option>
+            <option>Norm 2</option>
+        </select>
+        <select>
+            <option>Buy</option>
+            <option>Sell</option>
+        </select>
+        <select>
+            <option>Order</option>
+            <option>Order 1</option>
+            <option>Order 2</option>
+        </select>
+    </div>
+   
+    
+    <div class="row space-x-3">
+      <input type="text" placeholder="Price" />
+      <input type="text" placeholder="Qty" />
+    </div>
+    <button id="submitButton" class="submit-button w-full relative" onclick="validateF1F2Popup(event)">
+      <span id="buttonText">Submit</span>
+      <span id="loadingBar" class="absolute top-0 left-0 h-full w-0 transition-all duration-2000"></span>
+  </button>
+  
+    
+    
+  </div>
+
+<div id="buy-popup" class="popup-order">
+    <div class="header bg-green-500">
+        <h3 class="text-center"> BUY</h3>
+        <button onclick="closePopups()" class="absolute top-2 right-6 mt-5 mr-4 text-2xl font-bold">&times;</button>
+    </div>
+    <div class="border-2 border   mt-4">
+        <select id="script-dropdown" class="dropdown w-full" style=" border: 1px solid blue;" onchange="updateDropdownTitle('buy')">
+            <option value="Script Name">Script Name</option>
+            <option value="DHYAANITR">DHYAANITR</option>
+            <option value="GREENPLY">GREENPLY</option>
+            <option value="ALLCARGO">ALLCARGO</option>
+            <option value="ACLGATI">ACLGATI</option>
+            <option value="KALYANKJIL">KALYANKJIL</option>
+            <option value="SENCO">SENCO</option>
+            <option value="IDEA">IDEA</option>
+            <option value="NEOGEN">NEOGEN</option>
+        </select>
+        
+ </div>
+    <div class="row space-x-3 text-purple-500">
+      <select>
+        <option>Select Client</option>
+        <option>Client 1</option>
+        <option>Client 2</option>
+        <option>Client 3</option>
+      </select>
+      <select>
+        <option>Select Exchange</option>
+        <option>Exchange 1</option>
+        <option>Exchange 2</option>
+        <option>Exchange 3</option>
+      </select>
+      <select>
+        <option>Select Market</option>
+        <option>Market 1</option>
+        <option>Market 2</option>
+        <option>Market 3</option>
+      </select>
+    </div>
+    <div class="row space-x-3 text-purple-500">
+      <select>
+        <option>Select Symbol</option>
+        <option>Symbol 1</option>
+      </select>
+      <select>
+        <option>Select Type</option>
+        <option>Type 1</option>
+      </select>
+    </div>
+    <div class="row space-x-3">
+        <select>
+            <option>Norm</option>
+            <option>Norm 1</option>
+            <option>Norm 2</option>
+        </select>
+        <select>
+            <option>Buy</option>
+            <option>Sell</option>
+        </select>
+        <select>
+            <option>Order</option>
+            <option>Order 1</option>
+            <option>Order 2</option>
+        </select>
+    </div>
+   
+    
+    <div class="row space-x-3">
+      <input type="text" placeholder="Price" />
+      <input type="text" placeholder="Qty" />
+    </div>
+    <button id="submitButton" class="submit-button bg-green-500 w-full relative" onclick="validateF1F2Popup(event)">
+        <span id="buttonText">Submit</span>
+        <span id="loadingBar" class="absolute top-0 left-0 h-full w-0 bg-green-300 transition-all duration-2000"></span>
+    </button>
+    
+    
+  </div>
+  <div id="overl" class="overl"></div>
+ 
+  </body>
+  <script>
+      
+
+    let hoveredScriptName = ''; // Variable to store hovered script name
+    function showFristpopups(event) {
+        // Store the hovered script name from the cell content
+        hoveredScriptName = event.target.textContent.trim().split(' ')[0];
+        const popups = document.getElementById('popups');
+        popups.style.display = 'block';
+        popups.style.top = (event.clientY + 10) + 'px'; 
+        popups.style.left = (event.clientX + 10) + 'px';
+    }
+      function showpopups(action) {
+        // Build the title dynamically based on the hovered script and action (icon clicked)
+        const popupsOrder = document.getElementById(`${action}-popups`);
+        const headers = popupsOrder.querySelector('.headers');
+        headers.innerText = `${hoveredScriptName} - ${action.charAt(0).toUpperCase() + action.slice(1)} `;
+        
+        // Display the correct popups and hide others
+        closepopups();
+        popupsOrder.style.display = 'block';
+        popupsOrder.style.top = '50%'; // Center vertically
+        popupsOrder.style.left = '50%'; // Center horizontally
+        popupsOrder.style.transform = 'translate(-50%, -50%)';
+        document.getElementById('overlay').style.display = 'block';
+    }
+
+    function closepopups() {
+        // Close all popupss
+        document.querySelectorAll('.popups').forEach(popups => {
+            popups.style.display = 'none';
+        });
+        document.querySelectorAll('.popups-orders').forEach(popups => {
+            popups.style.display = 'none';
+        });
+        document.getElementById('overlay').style.display = 'none';
+    }
+    let currentRow;
+   function showFristpopups(event) {
+    hoveredScriptName = event.target.textContent.trim().split(' ')[0];
+   currentRow = event.target.closest('tr');
+  const popup = document.getElementById('popups');
+  popup.style.display = 'block';
+  popup.style.top = (event.clientY + 10) + 'px'; 
+  popup.style.left = (event.clientX + 10) + 'px';
+}
+
+   function confirmDelete() {
+    document.getElementById('delete-popups').style.display = 'block';
+    document.getElementById('overlay').style.display = 'block';
+}
+
+  document.getElementById('confirm-delete').addEventListener('click', () => {
+  if (currentRow) currentRow.remove();
+  closeDeletePopup();
+});
+
+function closeDeletePopup() {
+  document.getElementById('delete-popups').style.display = 'none';
+  document.getElementById('overlay').style.display = 'none';
+}
+
+window.onclick = function(event) {
+  if (!event.target.closest('.popup')) {
+      document.getElementById('popup').style.display = 'none';
+  }
+}
+//f1 f2 code
+function showPopup(popupId) {
+  // Hide all popups first
+  document.getElementById('buy-popup').style.display = 'none';
+  document.getElementById('sell-popup').style.display = 'none';
+  document.getElementById('overlay').style.display = 'block';
+
+  // Show the specified popup
+  document.getElementById(popupId).style.display = 'block';
+}
+
+// Utility function to close all popups
+function closePopups() {
+  document.getElementById('buy-popup').style.display = 'none';
+  document.getElementById('sell-popup').style.display = 'none';
+
+  document.getElementById('overlay').style.display = 'none';
+
+
+}
+
+
+// Listen for keydown events
+document.addEventListener('keydown', function (event) {
+  if (event.key === 'F1') {
+    event.preventDefault(); // Prevent browser's default F1 behavior
+    showPopup('buy-popup');
+  } else if (event.key === 'F2') {
+    event.preventDefault(); // Prevent browser's default F2 behavior
+    showPopup('sell-popup');
+  }
+});
+ // JavaScript for Sorting
+       document.addEventListener('DOMContentLoaded', () => {
+          const table = document.getElementById('sortableTable');
+          const headers = table.querySelectorAll('th');
+          const rows = Array.from(table.querySelectorAll('tbody tr'));
+
+          headers.forEach((header, index) => {
+              header.addEventListener('click', () => {
+                  // Determine sort direction
+                  const isAscending = header.classList.toggle('asc');
+                  header.classList.toggle('desc', !isAscending);
+
+                  // Remove sorting classes from other headers
+                  headers.forEach((h, i) => {
+                      if (i !== index) {
+                          h.classList.remove('asc', 'desc');
+                      }
+                  });
+
+                  // Sort rows
+                  const sortedRows = rows.sort((a, b) => {
+                      const aText = a.children[index].textContent.trim();
+                      const bText = b.children[index].textContent.trim();
+                      return isNaN(aText) || isNaN(bText)
+                          ? aText.localeCompare(bText) * (isAscending ? 1 : -1)
+                          : (parseFloat(aText) - parseFloat(bText)) * (isAscending ? 1 : -1);
+                  });
+
+                  // Append sorted rows to tbody
+                  const tbody = table.querySelector('tbody');
+                  tbody.innerHTML = '';
+                  sortedRows.forEach(row => tbody.appendChild(row));
+              });
+          });
+      });
+
+
+  //searching
+       
+   function myFunction() {
+   var input, filter, table, tr, td, i, j, txtValue, match;
+   input = document.getElementById("myInput");
+   filter = input.value.toUpperCase();
+   table = document.getElementById("sortableTable");
+   tr = table.getElementsByTagName("tr");
+
+    for (i = 1; i < tr.length; i++) { // Start from 1 to skip header row
+    tr[i].style.display = "none"; // Hide the row initially
+    td = tr[i].getElementsByTagName("td");
+    for (j = 0; j < td.length; j++) { // Loop through all columns
+    if (td[j]) {
+    txtValue = td[j].textContent || td[j].innerText;
+    if (txtValue.toUpperCase().indexOf(filter) > -1) {
+    tr[i].style.display = ""; // Show the row if match found
+    match = true;
+    break;
+ }
+}
+}
+}
+}
+
+// Function to validate the form inside the second popup
+function validateOrderForm(event) {
+    event.preventDefault();
+
+    const popupForm = event.target.closest('.popups-orders');
+    const inputs = popupForm.querySelectorAll('select, input');
+    let isValid = true;
+
+    // Validate all inputs and selects
+    inputs.forEach(input => {
+        if (
+            !input.value ||
+            input.value === "Select Client" ||
+            input.value === "Select Exchange" ||
+            input.value === "Select Market" ||
+            input.value === "Select Symbol" ||
+            input.value === "Select Type" ||
+            input.value === "Norm" ||   // Validation for "Norm" dropdown
+            input.value === "Buy" ||   // Validation for "Buy" dropdown
+            input.value === "Order"    // Validation for "Order" dropdown
+        ) {
+            input.style.borderColor = "red"; // Highlight invalid fields
+            isValid = false;
+        } else {
+            input.style.borderColor = "purple"; // Reset valid fields
+        }
+    });
+
+    if (!isValid) {
+        return; // Stop if the form is invalid
+    }
+
+    // Start the animation on the submit button
+    const submitButton = event.target;
+    const loadingBar = submitButton.querySelector('span#loadingBar');
+
+    submitButton.classList.add('progressing');
+    submitButton.disabled = true; // Disable the button during the animation
+
+    // Start the progress animation
+    loadingBar.style.width = "100%";
+
+    setTimeout(() => {
+        // After animation, reset and close the popup
+        loadingBar.style.width = "0%";
+        submitButton.classList.remove('progressing');
+        submitButton.disabled = false;
+
+        // Close the popup
+        popupForm.style.display = 'none';
+        document.getElementById('overlay').style.display = 'none';
+    }, 2000); // Duration matches the animation time
+}
+function validateF1F2Popup(event) {
+    event.preventDefault();
+
+    const popupForm = event.target.closest('.popup-order');
+    const inputs = popupForm.querySelectorAll('select, input');
+    let isValid = true;
+
+    // Validate inputs
+    inputs.forEach(input => {
+        if (
+            !input.value ||
+            input.value === "Script Name" ||
+            input.value === "Select Client" ||
+            input.value === "Select Exchange" ||
+            input.value === "Select Market" ||
+            input.value === "Select Symbol" ||
+            input.value === "Select Type" ||
+            input.value === "Norm"||
+            input.value === "Buy" ||   // Validation for "Buy" dropdown
+            input.value === "Order"   // Example: Dropdown "Norm" validation
+        ) {
+            input.style.borderColor = "red";
+            isValid = false;
+        } else {
+            input.style.borderColor = "purple";
+        }
+    });
+
+    if (!isValid) return;
+
+    // Start submit button animation
+    const submitButton = event.target;
+    const loadingBar = submitButton.querySelector('span#loadingBar');
+
+    submitButton.classList.add('progressing');
+    submitButton.disabled = true;
+
+    loadingBar.style.width = "100%";
+
+    setTimeout(() => {
+        loadingBar.style.width = "0%";
+        submitButton.classList.remove('progressing');
+        submitButton.disabled = false;
+
+        popupForm.style.display = 'none';
+        document.getElementById('overlay').style.display = 'none';
+    }, 2000); // Match animation duration
+}
+
+// Assign header color to submit button
+document.querySelectorAll('.popup-order').forEach(popup => {
+    const header = popup.querySelector('.header');
+    const submitButton = popup.querySelector('.submit-button');
+
+    if (header && submitButton) {
+        const headerBgColor = window.getComputedStyle(header).backgroundColor;
+        submitButton.style.backgroundColor = headerBgColor;
+    }
+});
+
+
+
+
+
+
+    </script>
+  </html>

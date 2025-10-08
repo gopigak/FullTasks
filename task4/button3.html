@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Account Creation</title>
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+    /* CSS for circular loader */
+    .loader {
+        border: 3px solid #f3f3f3;
+        border-top: 3px solid #3498db;
+        border-radius: 50%;
+        width: 20px;
+        height: 20px;
+        animation: spin 1s linear infinite;
+        display: none;
+    }
+
+    /* Keyframes for rotating animation */
+    @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+
+    /* Style to align loader and text in the button */
+    .button-content {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .loading-text {
+        margin-left: 8px;
+    }
+</style>
+</head>
+<body class="bg-gray-100">
+    <div class="Container w-full flex flex-row justify-end bg-white mr-90 py-3 ">
+        <button onclick="logOut()" class="bg-red-600 text-white h-10 w-24 mr-20 rounded">Logout</button>
+      </div>
+      <div class="relative max-w-7xl pt-3 sm:pt-28 mx-auto">
+        <div class="relative">
+        <div class=" max-w-lg md:max-w-xl -mt-28  px-2 xs:px-12 lg:px-16 mx-auto bg-gray-100 rounded-1xl ">
+
+    <h2 class="text-2xl font-bold mb-4 mt-1">Let's create your account in 10 mins!</h2>
+    <form id="accountForm">
+        <div class="mb-4">
+            <label for="name" class="block text-sm font-semibold text-gray-700">Name as per PAN</label>
+            <input type="text" id="name" name="name" class="w-full mt-1 p-2 border border-gray-300 rounded ">
+            <span id="nameError" class="text-red-500 text-sm hidden">Name is required.</span>
+        </div>
+
+        <div class="mb-4">
+            <label for="mobile" class="block text-sm font-semibold text-gray-700">Mobile No</label>
+            <input type="text" id="mobile" name="mobile" class="w-full mt-1 p-2 border border-gray-300 rounded ">
+            <span id="mobileError" class="text-red-500 text-sm hidden">Enter a valid 10-digit mobile number.</span>
+        </div>
+
+        <div class="mb-4">
+            <label for="email" class="block text-sm font-semibold text-gray-700">Email ID</label>
+            <input type="email" id="email" name="email" class="w-full mt-1 p-2 border border-gray-300 rounded">
+            <span id="emailError" class="text-red-500 text-sm hidden">Enter a valid email address.</span>
+        </div>
+
+        <!-- Next Step button with circular loading animation -->
+        <button type="submit" class="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700 relative" id="nextStepBtn">
+            <div class="button-content">
+                <div class="loader" id="loader"></div>
+                <span id="buttonText" class="loading-text">Next Step</span>
+            </div>
+        </button>
+    </form>
+</div></div>
+</div>
+<script>
+    document.getElementById('accountForm').addEventListener('submit', function(event) {
+        event.preventDefault(); // Prevent form submission
+
+        // Get elements for loader and text
+        const loader = document.getElementById("loader");
+        const buttonText = document.getElementById("buttonText");
+        const nextStepBtn = document.getElementById("nextStepBtn");
+
+        // Show loader and change button text
+        loader.style.display = "inline-block";
+        buttonText.textContent = "Loading...";
+
+        // Get values
+        const name = document.getElementById('name').value.trim();
+        const mobile = document.getElementById('mobile').value.trim();
+        const email = document.getElementById('email').value.trim();
+
+        // Validation flags
+        let isValid = true;
+
+        // Name validation
+        if (name === '') {
+            document.getElementById('nameError').classList.remove('hidden');
+            isValid = false;
+        } else {
+            document.getElementById('nameError').classList.add('hidden');
+        }
+
+        // Mobile number validation (10 digits)
+        const mobileRegex = /^[0-9]{10}$/;
+        if (!mobileRegex.test(mobile)) {
+            document.getElementById('mobileError').classList.remove('hidden');
+            isValid = false;
+        } else {
+            document.getElementById('mobileError').classList.add('hidden');
+        }
+
+        // Email validation
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(email)) {
+            document.getElementById('emailError').classList.remove('hidden');
+            isValid = false;
+        } else {
+            document.getElementById('emailError').classList.add('hidden');
+        }
+
+        // If all validations pass, redirect to the next page
+        if (isValid) {
+            setTimeout(() => {
+                window.location.href = '3.pan.html';
+            }, 2000); // Simulate a delay before redirection
+        } else {
+            // Hide loader and reset button text if validation fails
+            loader.style.display = "none";
+            buttonText.textContent = "Next Step";
+        }
+    });
+
+    function logOut() {
+        window.location.href = "1.page.html";
+    }
+</script>
+
+</body>
+</html>

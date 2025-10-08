@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>In-Person Verification</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+<div class=" flex flex-row justify-end bg-white mr-20 py-3 ">
+    <button onclick="logoOut()"  class="bg-red-600 text-white h-10 w-24 rounded">Logout</button>
+  </div>
+
+
+
+
+<div class="flex items-center justify-center -mt-28 min-h-screen bg-gray-100">
+
+    <!-- Container -->
+    <div class="w-full max-w-md p-6 bg-gray rounded-lg ">
+        <!-- Header -->
+        <h1 class=" font-semibold text-center text-gray-900">In-Person Verification Lat: 11.678515, Long: 78.138572 </h1>
+        
+<br>
+        <!-- Camera Video Stream -->
+        <div class="mb-4">
+            <div id="camera-container" class="w-full h-full bg-gray-100 flex items-center justify-center mb-4">
+                <video id="video" class="hidden h-80 w-80 object-cover"></video>
+                <img class="h-50 w-80" id="camera-icon" src="cer.PNG" alt="Camera Icon">
+
+            
+            </div><center>
+                 
+            
+                    <button onclick="accessCamera()" class="bg-white text-black py-1 px-5 rounded-3xl">ReTake Picture</button>
+                </center>
+        </div>
+
+        <!-- Retake Picture Button -->
+        
+
+        <!-- Navigation Buttons -->
+        <div class="mt-6">
+            <button id="nextButton" class="px-4 w-full py-2 text-sm font-semibold text-white bg-blue-600 rounded hover:bg-blue-700 focus:outline-none">Next Step</button>
+           <br> <button id="backButton" onclick="goBack()" class="text-sm w-full text-blue-500  focus:outline-none">Back to Previous</button>
+        </div>
+    </div>
+</div>
+    <!-- JavaScript for Camera Access -->
+    <script>
+        // Select the video element
+        function accessCamera() {
+            const video = document.getElementById("video");
+            const cameraIcon = document.getElementById("camera-icon");
+
+            // Request camera access
+            navigator.mediaDevices.getUserMedia({ video: true })
+                .then(stream => {
+                    // Hide camera icon and show video stream
+                    cameraIcon.style.display = "none";
+                    video.style.display = "block";
+                    video.srcObject = stream;
+                    video.play();
+                })
+                .catch(error => {
+                    alert("Unable to access camera: " + error.message);
+                });
+        }
+
+        // Function to access the camera
+        
+
+        // Start the camera when the page loads
+        
+        function logOut() {
+            window.location.href="1.page.html"
+            // Logic for going back to the previous page
+        }
+
+        function goBack() {
+            window.location.href="10.traditional.html"
+            // Logic for going back to the previous page
+        }
+    </script>
+</body>
+</html>
+

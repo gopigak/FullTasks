@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock Login</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      /* Progress bar styling */
+      .progress-bar {
+          position: absolute;
+          top: 0;
+          left: 0;
+          height: 100%;
+          width: 0; /* Initially hidden */
+          background-color: rgba(255, 255, 255, 0.5);
+          transition: width 1.5s ease-in-out;
+      }
+      /* Error message style */
+      .error-message {
+          color: #dc2626;
+          font-size: 0.875rem;
+          margin-top: 0.25rem;
+          display: none; /* Hidden by default */
+      }
+    </style>
+</head>
+<body class="bg-white min-h-screen flex items-center justify-center">
+    <div class="container text-purple-900 max-w-5xl flex flex-wrap md:flex-nowrap items-center justify-center mx-auto">
+        <!-- Left Section -->
+        <div class="w-full md:w-1/2 flex flex-col items-center">
+            <img src="clock.PNG" alt="Clock Icon" class="h-64 w-74 mb-4">
+            <div class="text-center">
+                <p class="text-purple-900 text-2xl mt-6 font-bold">Start trading in one hour</p>
+                <p class="text-purple-500 mt-2 text-xs">
+                    Trade hassle-free in stocks, Futures & Options, and Currencies of NSE, BSE & MCX
+                </p>
+            </div>
+        </div>
+
+        <!-- Right Section -->
+        <div class="w-full md:w-1/2 pt-20 md:pt-32 ml-6">
+            <h3 class="text-purple-900 text-3xl font-bold text-left mb-4">Login</h3>
+            <div class="flex items-center space-x-2 mb-4 ml-12 ">
+                <button class="rounded-full h-10 w-10 bg-purple-200 text-purple-900">RV</button>
+                <p class=" font-bold">RAMANATHAN VENKATACHALAM<br><span class="font-normal">Mobile +91 99944 88585 / cid R292288</span></p>  
+            </div>
+            <!-- Password Input -->
+            <div class="bg-white border border-purple-300 rounded-lg p-4 mt-6 h-14 w-96 relative">
+                <label for="password" class="text-purple-500 text-sm absolute -top-3 bg-white px-1">Enter Password</label>
+                <div class="flex items-center justify-between">
+                    <!-- Password Input Field -->
+                    <input type="password" id="password"
+                        class="w-80 flex-1 pl-3 tracking-widest text-purple-500 placeholder-gray-300 bg-transparent outline-none"
+                        placeholder="Enter your Password">
+                    <!-- Toggle Password Visibility -->
+                    <button type="button" id="toggle-password" class="text-purple-400 hover:text-purple-600">
+                        <svg id="eye-icon" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.477 0 8.268 2.943 9.542 7-.004.001-.007.003-.011.005-.124.348-.265.686-.422 1.014A9.953 9.953 0 0112 19c-4.477 0-8.268-2.943-9.542-7 .004-.001.007-.003.011-.005.124-.348.265-.686.422-1.014z" />
+                        </svg>
+                    </button>
+                </div>
+                <span class="error-message mt-3" id="error-message">Password is required</span>
+            </div>
+
+            <p class="text-right mt-2 mr-32">Forgot Password?</p>
+
+            <!-- Proceed Button -->
+            <button id="proceedBtn" class="relative w-96 h-12 bg-purple-200 text-purple-900 rounded-lg overflow-hidden mt-3">
+                <div class="progress-bar bg-purple-400" id="progressBar"></div>
+                <span class="relative z-10">PROCEED</span>
+            </button>
+
+            <p class="text-gray-400 text-end mr-28 mt-12">Powered by W3</p>
+        </div>
+    </div>
+
+    <script>
+        const passwordInput = document.getElementById('password');
+        const togglePasswordButton = document.getElementById('toggle-password');
+        const eyeIcon = document.getElementById('eye-icon');
+        const proceedButton = document.getElementById('proceedBtn');
+        const progressBar = document.getElementById('progressBar');
+        const errorMessage = document.getElementById('error-message');
+
+        // Toggle password visibility
+        togglePasswordButton.addEventListener('click', () => {
+            const isPasswordVisible = passwordInput.type === 'text';
+            passwordInput.type = isPasswordVisible ? 'password' : 'text';
+        });
+
+        // Button click event listener
+        proceedButton.addEventListener('click', () => {
+            const passwordValue = passwordInput.value.trim();
+
+            // Validate the password input
+            if (passwordValue === '') {
+                errorMessage.style.display = 'block'; // Show error message
+                return;
+            }
+
+            // Hide the error message if password is valid
+            errorMessage.style.display = 'none';
+
+            // Start the progress bar animation
+            progressBar.style.width = '100%';
+
+            // Redirect to the next page after the animation completes
+            setTimeout(() => {
+                window.location.href = '4.stock.html'; // Replace with your target URL
+            }, 1500); // Matches the CSS animation duration
+        });
+    </script>
+</body>
+</html>

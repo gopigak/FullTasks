@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Documents</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body  >
+    
+  <div class="flex items-center justify-center min-h-screen bg-gray-100">
+  <div class="bg-white shadow-lg rounded-lg p-8 max-w-xl w-full overflow-y-auto max-h-[80vh]">
+    <div class="Container w-full flex flex-row  bg-white space-x-80 ">
+      <h2 class="text-2xl text-black font-semibold mb-6">Documents</h2>
+      <button  oncliclk="colse()" class="bg-gray-600 text-white -mt-4 h-6 w-8 rounded "><a href="12.lastpage.html">X</a></button>
+    </div>
+   
+    <hr>
+    <!-- Form -->
+    <form id="documentForm" class="space-y-6 mt-2" novalidate>
+      
+      <!-- Document Consent -->
+      <div>
+        <p class="font-light mt-6">I/We hereby voluntarily accord my/our consent to receive the aforesaid documents in:</p>
+        <div class="flex space-x-4 border-blue-400 font-light mt-2">
+          <label class="flex items-center">
+            <input type="radio" name="consent" value="Electronic" class="mr-2" required>
+            Electronic
+          </label>
+          <label class="flex items-center">
+            <input type="radio" name="consent" value="Physical" class="mr-2">
+            Physical
+          </label>
+        </div>
+        <p class="text-red-500 text-sm hidden" id="consentError">Please select an option.</p>
+      </div>
+      
+      <!-- Mode of Communication -->
+      <div>
+        <p class="font-light">Mode of communication:</p>
+        <br>
+        <p class="font-light">I/we wish to receive Contract Note :</p>
+
+        <div class="flex space-x-4 font-light mt-2">
+
+          <label class="flex items-center">
+            <input type="radio" name="contractNote" value="Electronic" class="mr-2" required>
+            Electronic
+          </label>
+          <label class="flex items-center">
+            <input type="radio" name="contractNote" value="Physical" class="mr-2">
+            Physical
+          </label>
+        </div>
+        <p class="text-red-500 font-light text-sm hidden" id="contractNoteError">Please select an option.</p>
+      </div>
+      
+      <!-- Standard Documents -->
+      <div>
+        <p class="font-light">I/We wish to receive Standard documents - Rights & Obligations, Risk Disclosure document, Guidance note, and policies & procedures :</p>
+        <div class="flex space-x-4 mt-2 font-light">
+          <label class="flex items-center">
+            <input type="radio" name="standardDocuments" value="Electronic" class="mr-2" required>
+            Electronic
+          </label>
+          <label class="flex items-center">
+            <input type="radio" name="standardDocuments" value="Physical" class="mr-2">
+            Physical
+          </label>
+        </div>
+        <p class="text-red-500 text-sm hidden" id="standardDocumentsError">Please select an option.</p>
+      </div>
+      
+      <!-- Internet Trading Facility -->
+      <div>
+        <p class="font-light">I/We wish to avail facility of internet trading / wireless technology :</p>
+        <div class="flex space-x-4 mt-2 font-light ">
+          <label class="flex items-center">
+            <input type="radio" name="internetTrading" value="Yes" class="mr-2" required>
+            Yes
+          </label>
+          <label class="flex items-center">
+            <input type="radio" name="internetTrading" value="No" class="mr-2">
+            No
+          </label>
+        </div>
+        <p class="text-red-500 text-sm hidden" id="internetTradingError">Please select an option.</p>
+      </div>
+
+      <!-- Other Stock Broker -->
+      <div>
+        <p class="font-light">I/We Whether dealing with any Other Stock Broker / AP:</p>
+        <div class="flex space-x-4 mt-2 font-light ">
+          <label class="flex items-center">
+            <input type="radio" name="otherBroker" value="Yes" class="mr-2" required>
+            Yes
+          </label>
+          <label class="flex items-center">
+            <input type="radio" name="otherBroker" value="No" class="mr-2">
+            No
+          </label>
+        </div>
+        <p class="text-red-500 text-sm hidden" id="otherBrokerError">Please select an option.</p>
+      </div>
+      
+      <!-- DP Details -->
+      <div>
+        <p class="font-light">OTHER DP DETAILS:</p>
+        <div class="flex space-x-4 mt-2 font-light ">
+          <label class="flex items-center">
+            <input type="radio" name="dpDetails" value="CDSL" class="mr-2" required>
+            CDSL
+          </label>
+          <label class="flex items-center">
+            <input type="radio" name="dpDetails" value="NSDL" class="mr-2">
+            NSDL
+          </label>
+        </div>
+        <p class="text-red-500 text-sm hidden" id="dpDetailsError">Please select an option.</p>
+      </div>
+
+      <!-- Settlement of Account -->
+      <div>
+        <p class="font-light">I/We further wish to have settlement of my account (funds and securities):</p>
+        <div class="flex space-x-4 mt-2 font-light ">
+          <label class="flex items-center">
+            <input type="radio" name="settlement" value="Quarter" class="mr-2" required>
+            Once in Quarter
+          </label>
+          <label class="flex items-center">
+            <input type="radio" name="settlement" value="Month" class="mr-2">
+            Once in Month
+          </label>
+        </div>
+        <p class="text-red-500 text-sm hidden" id="settlementError">Please select an option.</p>
+      </div>
+
+      <!-- Terms and Conditions -->
+      <div>
+        <p class="text-gray-600 text-sm">
+            I understand that settlement amount shall be subject to retention of requisite securities/funds towards outstanding obligations and margins in my account...
+   
+        </p>
+      </div>
+      <br><br>
+
+      <!-- Submit Button -->
+      <div class="flex justify-end space-x-4">
+        <button type="button" onclick="colsebut()" class="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-600">
+          Close
+        </button>
+        <button type="submit" onclick="resetForm()" class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">
+          Save changes
+        </button>
+      </div>
+      
+    </form>
+  </div></div>
+
+  <!-- JavaScript -->
+  <script>
+    const form = document.getElementById("documentForm");
+
+    form.addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      // Clear previous error messages
+      document.querySelectorAll(".text-red-500").forEach(el => el.classList.add("hidden"));
+
+      let isValid = true;
+
+      // Validation for each required radio group
+      const requiredFields = [
+        "consent", 
+        "contractNote", 
+        "standardDocuments", 
+        "internetTrading", 
+        "otherBroker", 
+        "dpDetails", 
+        "settlement"
+      ];
+
+      requiredFields.forEach(field => {
+        const selectedOption = document.querySelector(`input[name="${field}"]:checked`);
+        if (!selectedOption) {
+          document.getElementById(`${field}Error`).classList.remove("hidden");
+          isValid = false;
+        }
+      });
+
+      // Submit if all fields are valid
+      if (isValid) {
+        const formData = new FormData(form);
+        const formObject = Object.fromEntries(formData.entries());
+        console.log("Form Data Submitted:", formObject);
+        alert("Form data has been submitted successfully!");
+      }
+    });
+
+    function resetForm() {
+      form.reset();
+      document.querySelectorAll(".text-red-500").forEach(el => el.classList.add("hidden"));
+    }
+
+    function colse(){
+
+        window.location.href="12.lastpage.html";
+
+
+    }
+
+    function colsebut(){
+
+window.location.href="12.lastpage.html";
+
+    }
+
+
+
+
+
+
+  </script>
+</body>
+</html>
+
+
+      

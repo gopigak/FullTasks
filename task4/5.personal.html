@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Details Form</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body >
+    <div class="Container flex flex-row justify-end bg-white mr-20 py-3 ">
+        <button onclick="logOut()" class="bg-red-600 text-white h-10 w-24 rounded">Logout</button>
+      </div> 
+
+      <div class="flex items-center justify-center min-h-screen bg-gray-100" class="">
+    <div class="w-full max-w-md p-6 bg-gray rounded-lg ">
+        <h2 class="mb-4 text-2xl font-bold ">Your Personal Details</h2>
+        <form id="personalForm" class="space-y-4" onsubmit="return validateForm(event)">
+
+            <!-- Father's Name -->
+            <div>
+                <label class="block mb-1 text-gray-700">FATHER'S NAME (FROM DIGILOCKER)</label>
+                <input type="text" id="fatherName" class="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:border-blue-500" >
+                <p id="fatherError" class="hidden text-sm text-red-600">Father's name is required.</p>
+            </div>
+
+            <!-- Mother's Name -->
+            <div>
+                <label class="block mb-1 text-gray-700">MOTHER'S NAME</label>
+                <input type="text" id="motherName" class="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:border-blue-500">
+                <p id="motherError" class="hidden text-sm text-red-600">Mother's name is required.</p>
+            </div>
+
+            <!-- Gender -->
+            <div>
+                <label class="block mb-1 text-gray-700">GENDER (FROM DIGILOCKER)</label>
+                <div class="flex space-x-4">
+                    <label class="flex items-center">
+                        <input type="radio" name="gender" value="Male" class="mr-2"> Male
+                    </label>
+                    <label class="flex items-center">
+                        <input type="radio" name="gender" value="Female" class="mr-2"> Female
+                    </label>
+                </div>
+                <p id="genderError" class="hidden text-sm text-red-600">Please select your gender.</p>
+            </div>
+
+            <!-- Marital Status -->
+            <div>
+                <label class="block mb-1 text-gray-700">MARITAL STATUS</label>
+                <select id="maritalStatus" class="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:border-blue-500">
+                    <option value="Single">Single</option>
+                    <option value="Married">Married</option>
+                </select>
+            </div>
+
+            <!-- Qualification -->
+            <div>
+                <label class="block mb-1 text-gray-700">QUALIFICATION</label>
+                <select id="qualification" class="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:border-blue-500">
+                    <option value="Diploma">Diploma</option>
+                    <option value="Bachelor">Bachelor</option>
+                    <option value="Master">Master</option>
+                    <option value="Doctorate">Doctorate</option>
+                </select>
+            </div>
+
+            <!-- Buttons -->
+            <div class="flex justify-between">
+                <button onclick="nextPage(event)" type="submit" class="px-4 py-2  w-full text-white bg-blue-500 rounded hover:bg-blue-600">Next Step</button>
+        </form>     
+    </div>     <center>  <button onclick="goBack()" class="mt-4 text-blue-500 text-center">Back to previous</button> </div>
+
+</div>
+</body>
+<script src="perd.js"></script>
+</html>
+
+
+

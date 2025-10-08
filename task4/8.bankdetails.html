@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bank Details </title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+</head>
+<body >
+
+    <div class="Container flex flex-row justify-end bg-white mr-20 py-3 ">
+        <button onclick="logOut()"  class="bg-red-600 text-white h-10 w-24 rounded">Logout</button>
+      </div>
+
+   <div class="bg-gray-100 flex justify-center items-center min-h-screen">
+
+    <div class="w-full max-w-lg bg-gray -100  rounded-lg  p-6 mt-10">
+        <h2 class="text-2xl font-semibold  mb-4">Bank Details</h2>
+        <form id="bankForm" novalidate>
+            <!-- Bank Account Type -->
+            <div class="mb-4">
+                <label class="block text-gray-700 font-semibold mb-2 " for="accountType">Bank Account Type</label>
+                <input type="text" id="accountType" class="w-full px-3 py-2 border rounded-lg">
+                <p id="accountTypeError" class="text-red-500 text-sm hidden">Please enter your account type.</p>
+            </div>
+            <!-- IFSC Code -->
+            <div class="mb-4">
+                <label class="block text-gray-700 font-semibold mb-2" for="ifscCode">IFSC Code (Find my IFSC code)</label>
+                <input type="text" id="ifscCode" class="w-full px-3 py-2 border rounded-lg">
+                <p id="ifscCodeError" class="text-red-500 text-sm hidden">Please enter a valid IFSC code.</p>
+            </div>
+            <!-- MICR Code -->
+            <div class="mb-4">
+                <label class="block text-gray-700 font-semibold mb-2" for="micrCode">MICR Code (Find my MICR code)</label>
+                <input type="text" id="micrCode" class="w-full px-3 py-2 border rounded-lg" >
+                <p id="micrCodeError" class="text-red-500 text-sm hidden">Please enter a valid MICR code.</p>
+            </div>
+            <!-- Bank Name & Address -->
+            <div class="mb-4">
+                <label class="block text-gray-700 font-semibold mb-2" for="bankAddress">Bank Name & Full Address</label>
+                <textarea id="bankAddress" class="w-full px-3 py-2 border rounded-lg"></textarea>
+                <p id="bankAddressError" class="text-red-500 text-sm hidden">Please enter the bank name and address.</p>
+            </div>
+            <!-- Account Number -->
+            <div class="mb-4">
+                <label class="block text-gray-700 font-semibold mb-2" for="accountNumber">Account Number</label>
+                <input type="text" id="accountNumber" class="w-full px-3 py-2 border rounded-lg">
+                <p id="accountNumberError" class="text-red-500 text-sm hidden">Please enter a valid account number.</p>
+            </div>
+            <!-- Bank Proof Upload --><center>
+            <div class="bg-white h-28  w-40 ">
+                <div class="mx-auto rounded-lg overflow-hidden ">
+                    <div>
+                        <div class="w-16 item-center">
+                            <div   class="relative border-dotted h-16 mt-6 rounded-lg border-dashed border-2 border-gray-500 bg-white-100 flex justify-center items-center">
+            
+                              <div class="absolute">
+                                
+                                <div class="flex flex-col items-center">
+                                  <i class="fa-solid fa-circle-check text-green-600"></i>
+                                </div>
+                              </div>
+            
+                              <input id="bankProof" type="file" class="h-full w-full opacity-0" name="">
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div><br>
+            <span class="block text-gray-600 font-normal">BANK PROOF</span>
+            <p id="bankProofError" class="text-red-500 text-sm hidden">Please upload a bank prrof document.</p>
+
+            <!-- Submit Button-->
+            
+            <button type="submit" class="w-full bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 rounded-lg transition-transform transform hover:scale-105">
+                Next Step
+            </button>
+            
+        </form>
+        <!-- Back Button -->
+        <button onclick="goBack()" class="w-full mt-4 text-blue-500 text-center ">Back to Previous</button>
+    </div>
+  </div>
+    <script>
+        document.getElementById("bankForm").addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            // Hide all error messages initially
+            document.querySelectorAll(".text-red-500").forEach(error => error.classList.add("hidden"));
+
+            // Validate each field
+            let valid = true;
+
+            const accountType = document.getElementById("accountType").value;
+            const ifscCode = document.getElementById("ifscCode").value;
+            const micrCode = document.getElementById("micrCode").value;
+            const bankAddress = document.getElementById("bankAddress").value;
+            const accountNumber = document.getElementById("accountNumber").value;
+            const bankProof = document.getElementById("bankProof").files[0];
+
+            // Check each field and show error if empty
+            if (!accountType) {
+                document.getElementById("accountTypeError").classList.remove("hidden");
+                valid = false;
+            }
+            if (!ifscCode) {
+                document.getElementById("ifscCodeError").classList.remove("hidden");
+                valid = false;
+            }
+            if (!micrCode) {
+                document.getElementById("micrCodeError").classList.remove("hidden");
+                valid = false;
+            }
+            if (!bankAddress) {
+                document.getElementById("bankAddressError").classList.remove("hidden");
+                valid = false;
+            }
+            if (!accountNumber) {
+                document.getElementById("accountNumberError").classList.remove("hidden");
+                valid = false;
+            }
+            if (!bankProof) {
+                document.getElementById("bankProofError").classList.remove("hidden");
+                valid = false;
+            }
+
+            // If form is valid, submit or proceed
+            if (valid) {
+                window.location.href = '9.income.html';
+            }
+        });
+        function goBack() {
+            window.location.href="7.others.html"
+            // Logic for going back to the previous page
+        }
+        function logOut() {
+            window.location.href="1.page.html"
+            // Logic for going back to the previous page
+        }
+    </script>
+
+</body>
+</html>

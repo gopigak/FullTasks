@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>traditional</title>
+    <link href="https://unpkg.com/tailwindcss@^2/dist/tailwind.min.css" rel="stylesheet"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <style>
+      /* CSS for progressive button animation */
+      .progress-button {
+          position: relative;
+          overflow: hidden;
+      }
+  
+      .progress-bar {
+          position: absolute;
+          top: 0;
+          left: 0;
+          height: 100%;
+          width: 0;
+          background-color: rgba(0, 123, 255, 0.3);
+          transition: width 2s ease;
+      }
+  
+      /* Animation effect */
+      .progressing .progress-bar {
+          width: 100%;
+      }
+  </style>
+
+
+
+  </head>
+<body class="bg-gray-100">
+    <div class="Container flex flex-row justify-end bg-blue-white mr-20 py-3 ">
+        <button onclick="logOut()" class="bg-red-600 text-white h-10 w-24 rounded">Logout</button>
+      </div> 
+   <section class="relative pt-6 px-4  lg:px-6  md:pb-1 overflow-hidden bg-gray-100">
+
+    
+    <div class="relative max-w-7xl pt-12 sm:pt-28 mx-auto">
+        <div class="relative">
+        <div class=" max-w-lg md:max-w-xl -mt-28  px-2 xs:px-12 lg:px-16 mx-auto bg-white rounded-1xl ">
+             <center>
+                <div >
+            <i class="fa-regular fa-credit-card text-blue-600  text-5xl mt-10"></i>
+          <h4 class="font-heading text-2xl text-gray-900 font-semibold mb-10 mt-10">Traditional Brokerage</h4></div>
+             </center>
+          <div class="space-y-4 mb-20">
+          <p class="text-gray-600"><i class="fa-solid fa-check text-green-500"></i>&nbsp;EQ Intraday Nse and Bse 0.03%</p>
+           <p class="text-gray-600"  ><i class="fa-solid fa-check text-green-500"></i>EQ Delivery Nse and Bse 0.03%</p>
+          <p class="text-gray-600"   ><i class="fa-solid fa-check text-green-500"></i>Future NSE and BSE 0.03%</p>
+         <p class="text-gray-600" ><i class="fa-solid fa-check text-green-500"></i>Option NSE and BSE RSs 50 perblot</p>
+          <p class="text-gray-600" ><i class="fa-solid fa-check text-green-500"></i>MCX Future 0.02% </p>
+           <p class="text-gray-600"  ><i class="fa-solid fa-check text-green-500"></i>MCX Option Rs 50 per lot </p>
+           <p class="text-gray-600"  ><i class="fa-solid fa-check text-green-500"></i>Currency Future and Option Rs 10 per lot</p>
+
+           </div><center>
+          <div class="inline-flex justify-center mb-6 mt-28">
+
+           <p>DP Charges</p>&nbsp;
+           <button onclick="openPDF()"    class="text-white bg-blue-600 w-12 rounded">view</button>
+          
+          
+           
+
+
+          </div>
+              
+          </form>
+
+        </div>
+      </div>
+    </div><br><center>
+
+    </div>
+    
+    <div class="container ">
+     
+    </form>
+
+    <center>
+      
+        <div clas=" w-full progress-bar "id="progressBar">
+      <button type="submit" onclick="nextPage()" class=" w-96 px-4 py-2 font-semibold text-white bg-blue-600 rounded-md progress-button" id="nextStepBtn">Next Step</button>
+      <br>  <button onclick="goBack()" class="mt-4 text-blue-500 text-center">Back to previous</button> </div>
+  </section>
+  <script>
+    function openPDF() {
+        // Provide the correct path to your PDF file
+        window.open('doc.html');
+    }
+  function nextPage(){
+
+    
+            window.location.href="11.pic.html";
+            // Logic for going back to the previous page
+        }
+
+        function goBack() {
+            window.location.href="9.income.html"
+            // Logic for going back to the previous page
+        }
+        function logOut() {
+            window.location.href="1.page.html"
+            // Logic for going back to the previous page
+        }
+
+
+
+</script>
+
+</body>
+
+</html>
+

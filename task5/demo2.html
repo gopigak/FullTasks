@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guide Page</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        /* Background Pattern */
+        .background-pattern {
+            background-image: url('backgroundimage.jpeg'); /* Replace with your pattern image URL */
+            background-size: cover;
+            background-repeat: no-repeat;
+        }
+    </style>
+</head>
+<body class="bg-white flex justify-center items-center min-h-screen p-8 background-pattern">
+    
+    <!-- Main Container -->
+    <div class=" bg-white  shadow-lg max-w-3xl  p-8 relative overflow-hidden flex items-center space-x-8">
+        
+        <!-- Guide Image -->
+        <div class="w-full flex justify-center mb-6 ">
+            <img src="bookimg.png" alt="Guide Cover" class="mt-16 ml-20"> <!-- Replace with your actual image URL -->
+        </div>
+
+        <!-- Content Section -->
+        <div class="flex-1">
+            <!-- Logo -->
+            <div class=" flex flex-col items-center text-center -ml-60  -mt-3 mb-6" >
+                <img src="download.png" alt="Guide Logo" class="h-20 w-22 text-yellow-600">
+                <h2 class="text-gray-800 font-semibold text-3xl font-serif -mt-12">seven suns</h2>
+                <span class="text-sm  font-serif text-gray-600 tracking-widest">STUDIO</span>
+            </div>
+
+            <!-- Main Text -->
+            <div class="text-center md:text-left  ml-20 mt-4 space-x-10 tracking-wider ">
+                <h1 class="text-4xl font-bold font-serif text-gray-800 mb-4">Ready to get your FREE guide?</h1>
+                <ul class="space-y-4 text-gray-700 ">
+                    <li class="flex items-start -ml-11">
+                        <i class="fa-solid fa-check h-5 mt-1"></i>&nbsp;
+                        <p><span class="font-semibold space-x-8 text-black">Tips & Recommendations</span> to make getting <br> started easier and faster.</p>
+                    </li>
+                    <li class="flex items-start -ml-11">
+                        <i class="fa-solid fa-check h-5 mt-1"></i>&nbsp;
+                        <p><span class="font-semibold  space-x-8 text-black">Money-saving Ideas</span> to get the most out of <br>limited resources and time.</p>
+                    </li>
+                    <li class="flex items-start -ml-11">
+                        <i class="fa-solid fa-check h-5 mt-1"></i>&nbsp;
+                        <p><span class="font-semibold space-x-8  text-black">Expert Advice</span> to avoid the mistakes we<br> made when we started out.</p>
+                    </li>
+                     </ul>
+            </div>
+
+            <!-- Call-to-Action Button -->
+            <div class="mt-8 text-center md:text-left ">
+                <button class="bg-yellow-500 w-96 ml-20 text-black font-bold py-3 px-6 hover:bg-yellow-300 transition duration-200">
+                    GET THE GUIDE
+                </button>
+            </div> 
+        </div>
+    </div>
+
+</body>
+</html>

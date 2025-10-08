@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Validation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+    <div class="flex flex-row justify-end bg-white mr-20 py-3">
+        <button onclick="logOut()" class="bg-red-600 text-white h-10 w-24 rounded">Logout</button>
+    </div>
+    <div class="bg-gray-100 flex items-center justify-center min-h-screen">
+        <div class="bg-gray-100 p-8 rounded w-full max-w-md">
+            <h2 class="text-xl font-bold mb-4">Others Details</h2>
+            
+            <form id="othersDetailsForm" novalidate>
+                <!-- Nominee Details -->
+                <label class="block mb-2 mt-3 text-sm font-medium text-gray-700">Nominee Details</label>
+                <select id="nomineeDetails" class="w-full p-2 mb-1 border border-gray-300 rounded">
+                    <option value="">SELECT NOMINEE</option>
+                    <option value="opt-out">I LIKE TO OPT-OUT NOMINEE</option>
+                    <option value="1">Nominee 1</option>
+                    <option value="2">Nominee 2</option>
+                    <option value="3">Nominee 3</option>
+                </select>
+                <p id="nomineeDetailsError" class="text-red-500 text-sm hidden">Please select a nominee.</p>
+
+                <!-- Popup for Nominee Form -->
+                <div id="nomineePopup" class="hidden fixed inset-0 bg-gray-800 bg-opacity-50 flex items-center justify-center">
+                    <div class="bg-white p-6 rounded-lg shadow-lg text-center w-96 h-auto max-h-[90vh] overflow-y-auto">
+                        <h3 class="text-xl font-semibold mb-4 text-blue-600">Enter Nominee Details</h3>
+                        
+                        <!-- Dynamic nominee input fields -->
+                        <div id="nomineeFields"></div>
+
+                        <button onclick="saveNomineeDetails(event)" class="mt-4 bg-blue-500 text-white py-2 px-4 rounded">Save</button>
+                        <button onclick="closePopup()" class="mt-4 bg-red-500 text-white py-2 px-4 rounded">Cancel</button>
+                    </div>
+                </div>
+
+                <!-- Trading Experience -->
+                <label class="block mb-2 text-sm font-medium text-gray-700">Trading Experience</label>
+                <select id="tradingExperience" class="w-full p-2 mb-1 border border-gray-300 rounded">
+                    <option value="">SELECT TRADING EXPERIENCE</option>
+                    <option value="beginner">NEW TO TRADING</option>
+                    <option value="intermediate">1-2 YEARS OF EXPERIENCE</option>
+                    <option value="expert">2-5 YEARS OF EXPERIENCE</option>
+                </select>
+                <p id="tradingExperienceError" class="text-red-500 text-sm hidden">Please select your trading experience level.</p>
+
+                <!-- Annual Income -->
+                <label class="block mb-2 text-sm font-medium text-gray-700">Annual Income</label>
+                <select id="annualIncome" class="w-full p-2 mb-1 border border-gray-300 rounded">
+                    <option value="">SELECT ANNUAL INCOME</option>
+                    <option value="below_50k">UP TO R 1 LAKH</option>
+                    <option value="50k_100k">RS 1 LAKHS-RS 5 LAKH</option>
+                    <option value="100k_200k">RS 5 LAKHS-RS 10 LAKH</option>
+                    <option value="200k_500k">RS 10 LAKHS-RS 25 LAKH</option>
+                    <option value="above_100k">ABOVE RS 25 LAKH</option>
+                </select>
+                <p id="annualIncomeError" class="text-red-500 text-sm hidden">Please select your annual income.</p>
+
+                <!-- Occupation -->
+                <label class="block mb-2 text-sm font-medium text-gray-700">Occupation</label>
+                <select id="occupation" class="w-full p-2 mb-1 border border-gray-300 rounded">
+                    <option value="">SELECT OCCUPATION</option>
+                    <option value="private sector service">PRIVATE SECTOR SERVICE</option>
+                    <option value="publicsector">PUBLIC SECTOR</option>
+                    <option value="business">BUSINESS</option>
+                    <option value="professional">PROFESSIONAL</option>
+                    <option value="retired">RETIRED</option>
+                    <option value="housewife">HOUSEWIFE</option>
+                    <option value="forexdealer">FOREX DEALER</option>
+                    <option value="goverment service">GOVERNMENT SERVICE</option>
+                    <option value="employed">EMPLOYED</option>
+                    <option value="self_employed">SELF-EMPLOYED</option>
+                </select>
+                <p id="occupationError" class="text-red-500 text-sm hidden">Please select your occupation.</p>
+
+                <!-- Politically Exposed Person (PEP) -->
+                <label class="block mb-2 text-sm font-medium text-gray-700">Are you PEP/Related to PEP [PEP = Politically Exposed Person]</label>
+                <div class="flex items-center mb-4">
+                    <input type="radio" id="notPEP" name="pepStatus" value="no" class="mr-2">
+                    <label for="notPEP" class="mr-4">No, I am not</label>
+                    <input type="radio" id="isPEP" name="pepStatus" value="yes" class="mr-2">
+                    <label for="isPEP">Yes, I am</label>
+                </div>
+                <p id="pepStatusError" class="text-red-500 text-sm hidden">Please select your PEP status.</p>
+
+                <!-- Next Step Button -->
+
+                <button type="submit" class="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700 flex items-center justify-center" id="nextStepBtn">
+                <span id="buttonText">Next Step</span>
+                <span id="loadingSpinner" class="hidden ml-2"><i class="fas fa-spinner fa-spin"></i> Processing...</span>
+            </button>
+
+
+
+                <center><button onclick="goBack()" class="mt-4 text-blue-500 text-center">Back to previous</button></center>
+            </form>
+        </div>
+    </div>
+    
+    <script>
+        function showNomineePopup() {
+            const nomineeSelection = document.getElementById('nomineeDetails').value;
+            const nomineePopup = document.getElementById('nomineePopup');
+            const nomineeFields = document.getElementById('nomineeFields');
+            document.getElementById("buttonText").classList.add("hidden");
+        document.getElementById("loadingSpinner").classList.remove("hidden");
+
+            // Clear previous fields and error messages
+            nomineeFields.innerHTML = '';
+
+            // Dynamically add fields based on nominee selection
+            if (nomineeSelection === '1') {
+                addNomineeField(1);
+            } else if (nomineeSelection === '2') {
+                addNomineeField(1);
+                addNomineeField(2);
+            } else if (nomineeSelection === '3') {
+                addNomineeField(1);
+                addNomineeField(2);
+                addNomineeField(3);
+            } else {
+                nomineePopup.classList.add('hidden');
+                return;
+            }
+
+            // Show the popup if nominee is selected
+            nomineePopup.classList.remove('hidden');
+        }
+
+        function addNomineeField(nomineeNumber) {
+            const nomineeFields = document.getElementById('nomineeFields');
+            const nomineeDiv = document.createElement('div');
+
+            nomineeDiv.classList.add('mb-4');
+            nomineeDiv.innerHTML = `
+                <h4 class="text-md font-bold mb-2">Nominee ${nomineeNumber}</h4>
+                <label class="block text-sm font-medium text-gray-700">Nominee ${nomineeNumber} Name</label>
+                <input type="text" id="nomineeName${nomineeNumber}" class="w-full p-2 mb-2 border border-gray-300 rounded" placeholder="Enter Nominee ${nomineeNumber} Name">
+                <p id="nomineeName${nomineeNumber}Error" class="text-red-500 text-sm hidden">Please enter nominee ${nomineeNumber}'s name.</p>
+
+                <label class="block text-sm font-medium text-gray-700">Nominee ${nomineeNumber} ID</label>
+                <input type="text" id="nomineeId${nomineeNumber}" class="w-full p-2 mb-2 border border-gray-300 rounded" placeholder="Enter Nominee ${nomineeNumber} ID">
+                <p id="nomineeId${nomineeNumber}Error" class="text-red-500 text-sm hidden">Please enter nominee ${nomineeNumber}'s ID.</p>
+
+                <label class="block text-sm font-medium text-gray-700">Nominee ${nomineeNumber} Relationship</label>
+                <input type="text" id="nomineeRelationship${nomineeNumber}" class="w-full p-2 mb-2 border border-gray-300 rounded" placeholder="Enter Nominee ${nomineeNumber} Relationship">
+                <p id="nomineeRelationship${nomineeNumber}Error" class="text-red-500 text-sm hidden">Please enter nominee ${nomineeNumber}'s relationship.</p>
+            `;
+            nomineeFields.appendChild(nomineeDiv);
+        }
+
+        function saveNomineeDetails(event) {
+            event.preventDefault(); // Prevent form submission
+
+            let isValid = true;
+
+            // Validate nominee details
+            const nomineeSelection = document.getElementById('nomineeDetails').value;
+            for (let i = 1; i <= nomineeSelection; i++) {
+                const nomineeName = document.getElementById(`nomineeName${i}`);
+                const nomineeId = document.getElementById(`nomineeId${i}`);
+                const nomineeRelationship = document.getElementById(`nomineeRelationship${i}`);
+
+                if (!nomineeName.value) {
+                    document.getElementById(`nomineeName${i}Error`).classList.remove('hidden');
+                    isValid = false;
+                } else {
+                    document.getElementById(`nomineeName${i}Error`).classList.add('hidden');
+                }
+
+                if (!nomineeId.value) {
+                    document.getElementById(`nomineeId${i}Error`).classList.remove('hidden');
+                    isValid = false;
+                } else {
+                    document.getElementById(`nomineeId${i}Error`).classList.add('hidden');
+                }
+
+                if (!nomineeRelationship.value) {
+                    document.getElementById(`nomineeRelationship${i}Error`).classList.remove('hidden');
+                    isValid = false;
+                } else {
+                    document.getElementById(`nomineeRelationship${i}Error`).classList.add('hidden');
+                }
+            }
+
+            // Close popup if all details are valid
+            if (isValid) {
+                closePopup();
+            }
+        }
+
+        function closePopup() {
+            document.getElementById('nomineePopup').classList.add('hidden');
+        }
+
+        document.addEventListener("DOMContentLoaded", function() {
+            const form = document.getElementById('othersDetailsForm');
+            form.addEventListener('submit', function(event) {
+                event.preventDefault(); // Prevent form submission for validation check
+
+                // Form validation
+                let isValid = true;
+
+                // Validate Nominee Details
+                const nomineeDetails = document.getElementById('nomineeDetails');
+                if (!nomineeDetails.value) {
+                    document.getElementById('nomineeDetailsError').classList.remove('hidden');
+                    isValid = false;
+                } else {
+                    document.getElementById('nomineeDetailsError').classList.add('hidden');
+                }
+
+                // Validate Trading Experience
+                const tradingExperience = document.getElementById('tradingExperience');
+                if (!tradingExperience.value) {
+                    document.getElementById('tradingExperienceError').classList.remove('hidden');
+                    isValid = false;
+                } else {
+                    document.getElementById('tradingExperienceError').classList.add('hidden');
+                }
+
+                // Validate Annual Income
+                const annualIncome = document.getElementById('annualIncome');
+                if (!annualIncome.value) {
+                    document.getElementById('annualIncomeError').classList.remove('hidden');
+                    isValid = false;
+                } else {
+                    document.getElementById('annualIncomeError').classList.add('hidden');
+                }
+
+                // Validate Occupation
+                const occupation = document.getElementById('occupation');
+                if (!occupation.value) {
+                    document.getElementById('occupationError').classList.remove('hidden');
+                    isValid = false;
+                } else {
+                    document.getElementById('occupationError').classList.add('hidden');
+                }
+
+                // Validate PEP status
+                const pepStatus = document.querySelector('input[name="pepStatus"]:checked');
+                if (!pepStatus) {
+                    document.getElementById('pepStatusError').classList.remove('hidden');
+                    isValid = false;
+                } else {
+                    document.getElementById('pepStatusError').classList.add('hidden');
+                }
+
+                // Prevent form submission if invalid
+                
+            });
+        });
+    </script>
+</body>
+</html>

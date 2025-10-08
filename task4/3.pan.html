@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PAN Details Form</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+</head>
+<body >
+    <div class="Container flex flex-row justify-end bg-white mr-20 py-3">
+        <button onclick="logOut()"  class="bg-red-600 text-white h-10 w-24 rounded">Logout</button>
+      </div> 
+  
+   <div class="bg-gray-100  flex items-center justify-center min-h-screen">
+  <div class="bg-gray-100 p-6 rounded-lg  w-full max-w-md -mt-32">
+       
+        <h2 class="text-2xl font-semibold mb-4">PAN Details</h2>
+        <form id="panForm" onsubmit="return validateForm()" novalidate>
+            <div class="mb-4">
+                <label class="block text-gray-700 font-semibold mb-2">PAN Number</label>
+                <div class="flex">
+                    <input type="text" id="panNumber" name="panNumber" class="flex-1 p-2 border w-full rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <button type="button" onclick="clearInput('panNumber')" class="bg-red-500  text-white ml-2 px-4 rounded-md">Clear</button>
+                </div>
+                <small class="text-red-500 hidden" id="panError">Please enter a valid PAN number (e.g., ABCDE1234F)</small>
+            </div>
+
+            <div class="mb-4">
+                <label class="block text-gray-700 font-semibold mb-2">Date of Birth</label>
+                <input type="date" id="dob" name="dob" class="w-full p-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <small class="text-red-500 hidden" id="dobError">Please enter your date of birth</small>
+            </div>
+
+            <div class="mb-4">
+                <label class="block text-gray-700 font-semibold mb-2">Aadhaar Number</label>
+                <input type="text" id="aadhaarNumber" name="aadhaarNumber" class="w-full p-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <small class="text-red-500 hidden" id="aadhaarError">Please enter a valid Aadhaar number (12 digits)</small>
+            </div>
+            <button    type="button" onclick="nextPage(event)" class="w-full bg-blue-500 text-white p-2 rounded-md">
+           
+           
+           
+               <span  id="buttonText">Next Step</span>
+           
+           
+                
+            </button>
+        </form><center>
+        <button onclick="goBack()" class="mt-4 text-blue-500 text-center">Back to previous</button>
+    </div>
+</div>
+    <script>
+        function clearInput(fieldId) {
+            document.getElementById(fieldId).value = '';
+        }
+
+        function validateForm(){
+            // Get form elements
+            const panNumber = document.getElementById('panNumber');
+            const dob = document.getElementById('dob');
+            const aadhaarNumber = document.getElementById('aadhaarNumber');
+            
+            // Error messages
+            const panError = document.getElementById('panError');
+            const dobError = document.getElementById('dobError');
+            const aadhaarError = document.getElementById('aadhaarError');
+
+            let isValid = true;
+
+            // PAN Number validation (e.g., ABCDE1234F format)
+            const panRegex = /^[A-Z]{5}[0-9]{4}[A-Z]{1}$/;
+            if (!panRegex.test(panNumber.value)) {
+                panError.classList.remove('hidden');
+                isValid = false;
+            } else {
+                panError.classList.add('hidden');
+            }
+
+            // Date of Birth validation (should not be empty)
+            if (dob.value === '') {
+                dobError.classList.remove('hidden');
+                isValid = false;
+            } else {
+                dobError.classList.add('hidden');
+            }
+
+            // Aadhaar Number validation (12-digit number)
+            const aadhaarRegex = /^[0-9]{12}$/;
+            if (!aadhaarRegex.test(aadhaarNumber.value)) {
+                aadhaarError.classList.remove('hidden');
+                isValid = false;
+            } else {
+                aadhaarError.classList.add('hidden');
+            }
+
+            return isValid;
+        }
+
+        function logout() {
+            alert("Logging out...");
+            // Redirect to logout page or perform any logout logic here
+        }
+
+        function goBack() {
+            window.location.href="2.let.html"
+            // Logic for going back to the previous page
+        }
+        
+        function nextPage(event) {
+    // Prevent the default form submission behavior
+    event.preventDefault();
+
+    // Call validateForm to check if the form is valid
+    if (validateForm()) {
+        // If validation passes, navigate to the next page
+        window.location.href = "4.trdseg.html"; // Replace with the URL you want to navigate to
+    } }
+function logOut() {
+            window.location.href="1.let.html"
+            // Logic for going back to the previous page
+        }
+
+    </script>
+</body>
+</html>

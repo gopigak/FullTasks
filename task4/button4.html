@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trading Segment</title>
+    <link href="https://unpkg.com/tailwindcss@^2/dist/tailwind.min.css" rel="stylesheet"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body class="bg-gray-100">
+    <div class="Container w-full flex flex-row justify-end bg-white mr-90 py-3 ">
+        <button onclick="logOut()" class="bg-red-600 text-white h-10 w-24 mr-20 rounded">Logout</button>
+    </div> 
+
+    <section class="relative pt-6 px-4 lg:px-6 md:pb-1 overflow-hidden bg-gray-100">
+        <div class="relative max-w-7xl pt-12 sm:pt-28 mx-auto">
+            <div class="relative">
+                <div class="max-w-lg md:max-w-xl -mt-28 px-2 xs:px-12 lg:px-16 mx-auto bg-gray-100 rounded-1xl">
+                    <h4 class="font-heading text-2xl text-gray-900 font-semibold mb-4">Trading Segments</h4>
+
+                    <div class="flex flex-row justify-between">
+                        <button class="bg-white text-blue-600 h-10 w-56 text-left pl-2"><i class="fa-solid fa-circle-check"></i>&nbsp; NSE CASH<i class="fa-regular fa-address-card pl-20"></i></button>
+                        <button class="bg-white text-blue-600 h-10 w-56 text-left pl-2"><i class="fa-solid fa-circle-check"></i>&nbsp; BSE CASH<i class="fa-regular fa-address-card pl-20"></i></button>
+                    </div><br>
+
+                    <div class="flex flex-row justify-between">
+                        <button class="bg-white text-blue-600 h-10 w-56 text-left pl-2"><i class="fa-solid fa-circle-check"></i>&nbsp; NSE F & O <i class="fa-regular fa-address-card pl-20"></i></button>
+                        <button class="bg-white text-blue-600 h-10 w-56 text-left pl-2"><i class="fa-solid fa-circle-check"></i>&nbsp; BSE F & O <i class="fa-regular fa-address-card pl-20"></i></button>
+                    </div><br>
+
+                    <div class="flex flex-row justify-around">
+                        <button class="bg-white text-blue-600 h-10 w-56 text-left pl-2"><i class="fa-solid fa-circle-check"></i>&nbsp; NSE COMMODITIES &nbsp;&nbsp;&nbsp;<i class="fa-regular fa-address-card"></i></button>
+                        <button class="bg-white text-blue-600 h-10 w-56 text-left pl-2"><i class="fa-solid fa-circle-check"></i>&nbsp; BSE COMMODITIES &nbsp;&nbsp;&nbsp;<i class="fa-regular fa-address-card pl-19"></i></button>
+                    </div><br>
+
+                    <div class="flex flex-row justify-around">
+                        <button class="bg-white text-blue-600 h-10 w-56 text-left pl-2"><i class="fa-solid fa-circle-check"></i>&nbsp; NSE CD <i class="fa-regular fa-address-card pl-24"></i></button>
+                        <button class="bg-white text-blue-600 h-10 w-56 text-left pl-2"><i class="fa-solid fa-circle-check"></i>&nbsp; BSE CD <i class="fa-regular fa-address-card pl-24"></i></button>
+                    </div><br>
+
+                    <div class="flex flex-row justify-around">
+                        <button class="bg-white text-blue-600 h-10 w-56 text-left pl-2"><i class="fa-solid fa-circle-check"></i>&nbsp; MCX <i class="fa-regular fa-address-card pl-28"></i></button>
+                        <button class="bg-white text-blue-600 h-10 w-56 text-left pl-2"><i class="fa-solid fa-circle-check"></i>&nbsp; MSE CD <i class="fa-regular fa-address-card pl-24"></i></button>
+                    </div><br>
+
+                    <!-- Centered Next Button -->
+                    <div class="flex justify-center">
+                        <button onclick="nextPage()" class="relative hover:glow-on-hover group block w-96 mb-6 py-3 px-5 text-white bg-blue-600 text-center text-sm font-semibold rounded-lg overflow-hidden">
+                            <span class="relative">Next Step&nbsp;</span>
+                        </button>
+                    </div>
+
+                    <!-- Back Button -->
+                    <div class="flex justify-center">
+                        <button onclick="goBack()" class="relative group block w-full mb-6 py-3 px-5 text-blue-700 text-center text-sm font-semibold rounded-lg overflow-hidden">
+                            <div class="absolute top-0 w-full h-full bg-gray-100 transform group-hover:translate-x-full group-hover:scale-102 transition duration-500"></div>
+                            <p class="relative">Back to Previous</p>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        function goBack() {
+            window.location.href = "3.pan.html"; // Navigates to the previous page
+        }
+
+        function nextPage() {
+            // Validation can be added here if needed
+            window.location.href = "5.personal.html"; // Navigates to the next page
+        }
+
+        function logOut() {
+            window.location.href = "1.page.html"; // Navigates to the logout page
+        }
+    </script>
+</body>
+</html>
